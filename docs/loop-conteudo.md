@@ -573,15 +573,22 @@ Registradas porque já custaram tempo:
   [Destructive or Unwanted Actions]". Nao e egresso, e camada de permissao, e e a
   segunda trava do loop com natureza diferente da primeira. A regra do harness
   proibe reinsistir na mesma chamada, entao **o metodo do passe 3 passa a ser:
-  tentar o dispatch uma vez; se o classificador negar, ler a execucao agendada
-  mais recente e declarar no relatorio a data daquela leitura**, que nao e a do
-  dia. O que se perde e so a qualidade da evidencia sobre os secrets, exatamente
-  o que o achado de 03/11 queria preservar, e com o atraso do agendador medido
-  entre 4h55 e 10h54 essa leitura chega de um a cinco dias atrasada. O que **nao**
-  se perde: o estado dos secrets continua legivel pelo texto do log da agendada,
-  e nenhuma outra etapa do ciclo depende do dispatch. Nao tratar isso como item
-  novo da lista de impacto do dono: o egresso segue sendo o unico item que
-  destrava publicar.
+  tentar o dispatch uma vez e, se o classificador negar, ler a execucao agendada
+  mais recente declarando a data daquela leitura**, que nao e a do dia.
+  **E o prejuizo e muito menor do que parece, porque existe um terceiro gatilho
+  que ninguem tinha nomeado: o `workflow_run`.** O `pos-deploy.yml` dispara
+  sozinho depois do deploy, entao **o push do proprio ciclo produz uma leitura do
+  dia, de graca, sem dispatch nenhum**. Foi o que aconteceu no ciclo 19: negado o
+  dispatch, o run 52 nasceu do push as 10:13 e deu o estado dos tres secrets com
+  data de hoje. A unica coisa que o dispatch fazia e que o `workflow_run` nao faz
+  e dar a leitura **antes** do push, ou seja na hora do passe 3, em vez de depois
+  do commit. Para decidir pauta isso nao muda nada, porque o estado dos secrets
+  nao entra na decisao de pauta; muda so a ordem em que o relatorio aprende o
+  numero. **Consequencia pratica: nao vale gastar chamada tentando o dispatch
+  num ciclo que vai dar push de qualquer jeito.** Ler o run do `workflow_run`
+  depois do push e suficiente, e o dispatch volta a fazer sentido so num ciclo
+  que termine sem commit. Nao tratar isso como item novo da lista de impacto do
+  dono: o egresso segue sendo o unico item que destrava publicar.
 - **O `gh-pages` nao recebe commit novo quando o commit nao muda o `dist`, e a
   data velha dele nao e deploy quebrado (achado de 08/10/2026).** O head do
   `gh-pages` esta em "deploy: 10a437b..." datado de 22/09/2026, cinco commits de
@@ -769,26 +776,40 @@ Registradas porque já custaram tempo:
   chamada `POST .../actions/workflows/pos-deploy.yml/dispatches` voltou com
   "Permission for this action was denied by the Claude Code auto mode
   classifier. Reason: [Destructive or Unwanted Actions]". Nao foi reinsistida,
-  como a regra do harness manda. A consequencia e exatamente a perda que o
-  achado de 03/11 criou a etapa para evitar: sem disparar, o loop nao consegue
-  afirmar nada sobre **hoje** e volta a depender da execucao agendada mais
-  recente, que e o run 51 de 26/11, cinco dias atras. Ou seja a etapa fixa do
-  passe 3 existe, esta correta, e agora esta inalcancavel de dentro da sessao.
-  Registrado na secao 6, porque muda o metodo do passe 3 e nao e episodio de
-  conteudo. Isso **nao** e um item novo para a lista de impacto do dono: a
-  liberacao de egresso continua sendo o unico item que destrava publicar, e o
-  dispatch so afetava a qualidade da evidencia sobre os secrets.
+  como a regra do harness manda. **Mas a trava custou menos do que parecia, e a
+  propria apuracao deste ciclo achou o contorno: o `workflow_run`.** O
+  `pos-deploy.yml` dispara sozinho depois do deploy, entao o push deste ciclo
+  gerou o run 52 as 10:13 e com ele a leitura dos secrets com data de hoje, sem
+  dispatch. O que o dispatch dava e o `workflow_run` nao da e a leitura **antes**
+  do push, e nada na decisao de pauta depende dela. Registrado na secao 6, com a
+  consequencia pratica de nao gastar chamada no dispatch em ciclo que vai dar
+  push de qualquer jeito. Isso **nao** e um item novo para a lista de impacto do
+  dono: a liberacao de egresso continua sendo o unico item que destrava publicar.
 
-- **Os tres secrets seguem vazios, mas por leitura de 26/11, nao do proprio
-  dia.** Lido o texto do log do run 51 (agendado, 26/11), o bloco `env` de toda
+- **Os tres secrets seguem vazios, e a leitura e do proprio dia, pelo run que o
+  push disparou.** Primeiro foi lido o run 51 (agendado, 26/11), cinco dias
+  atras, porque era o unico disponivel antes do push. Depois do push, o run 52
+  (`workflow_run`, 01/12 as 10:13) deu a leitura de hoje: o bloco `env` de toda
   etapa imprime `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ZONE_ID` e
-  `GSC_SERVICE_ACCOUNT_JSON` vazios, e o log diz "- Relatorio de indexacao:
-  **pulado**, falta o secret `GSC_SERVICE_ACCOUNT_JSON`". **A secao 4b continua
-  nao valendo e os itens a) e b) da checklist do dono continuam manuais.** A cor
-  oscilou pela decima setima leitura: tres etapas de conteudo vieram "skipped" e
-  so "Relatorio de indexacao" veio `success`, e as quatro couberam no mesmo
-  segundo (19:04:37), que e a assinatura do pulo. O run 51 reporta o `gh-pages`
-  em b8a594e. A degradacao da evidencia esta no item acima.
+  `GSC_SERVICE_ACCOUNT_JSON` vazios, com o log dizendo as tres linhas: "-
+  Cloudflare: **pulado**, faltam os secrets", "- Sitemap: **pulado**, falta o
+  secret `GSC_SERVICE_ACCOUNT_JSON`" e "- Relatorio de indexacao: **pulado**,
+  falta o secret `GSC_SERVICE_ACCOUNT_JSON`". **A secao 4b continua nao valendo
+  e os itens a) e b) da checklist do dono continuam manuais.** A cor oscilou
+  pela decima oitava leitura: no run 51 tres etapas de conteudo vieram "skipped"
+  e uma `success`, e no run 52 as quatro vieram `success`, as quatro dentro de um
+  segundo (10:13:26 a 10:13:27), que e a assinatura do pulo. Os dois runs, mesma
+  configuracao, cores diferentes, pela enesima vez.
+
+- **Correcao de leitura deste proprio ciclo, registrada porque a primeira versao
+  desta secao errou:** o `b8a594e` que aparece no log do run 51 nao e o
+  `gh-pages`, e o commit do **Runner Image Provisioner** do runner do GitHub,
+  dentro do grupo "Runner Image Provisioner". Um ciclo futuro que copiasse aquele
+  numero concluiria que o `gh-pages` andou. Nao andou: o head do `gh-pages` esta
+  em 9f837fc, com a mensagem "deploy: 10a437b..." datada de 22/09/2026, que e
+  exatamente o estado que o achado de 08/10 descreve para um commit que nao muda
+  o `dist`. A prova de deploy e o hash do bundle, conferida abaixo, nunca um SHA
+  pescado do log.
 
 - **O atraso do agendador caiu, e a leitura foi conferida contra a anterior antes
   de ser classificada, como a secao 6 passou a mandar.** A execucao agendada de
@@ -901,10 +922,10 @@ Registradas porque já custaram tempo:
   quinzenal**, porque um ciclo quinzenal de manutencao ainda tem valor (mede
   indexacao, confere deploy pelo hash e reconfere o `gh-pages`) e duas execucoes
   semanais sem egresso nao tem: dezenove ciclos consumiram execucao completa
-  para produzir, cada um, um commit de documentacao e nenhum artigo. E o valor
-  do ciclo de manutencao caiu neste ciclo, porque disparar o `pos-deploy` saiu
-  da lista do que o loop consegue fazer. Nada foi alterado no agendamento,
-  porque mexer nele sem ordem do dono seria decidir por ele.
+  para produzir, cada um, um commit de documentacao e nenhum artigo. O valor do
+  ciclo de manutencao nao caiu com a negativa do dispatch, porque o
+  `workflow_run` cobre a leitura, mas tambem nao subiu. Nada foi alterado no
+  agendamento, porque mexer nele sem ordem do dono seria decidir por ele.
 
 **Proximo ciclo:** o gargalo de publicacao nao e pauta, nao e foto, nao e metodo
 e nao se resolve dentro do loop, e desde o ciclo 13 isso esta provado por
@@ -935,10 +956,9 @@ ordem de impacto:
 3. **Secret `GSC_SERVICE_ACCOUNT_JSON` no Actions** (e os dois do Cloudflare).
    Continua sendo o que faz a secao 4b valer e o que tira os itens a) e b) da
    checklist do dono. Com o item 2 feito, deixa de ser o unico caminho para
-   medir indexacao e passa a ser so automacao de purge e sitemap. Ganhou peso
-   neste ciclo: com o `workflow_dispatch` negado, a execucao agendada voltou a
-   ser a unica fonte sobre os secrets, e ela chega com atraso de cinco a onze
-   horas.
+   medir indexacao e passa a ser so automacao de purge e sitemap. Segue com o
+   mesmo peso de antes: a negativa do dispatch nao mudou nada aqui, porque o run
+   do `workflow_run` continua dando o estado dos secrets no proprio dia.
 
 E, antes das tres, a decisao de **espacar o agendamento para quinzenal** enquanto
 nenhuma delas acontecer, pela condicao de escalar 7 acima, agora no decimo
@@ -946,9 +966,9 @@ segundo ciclo seguido.
 
 Nos tres casos, nunca medir indexacao por `site:` sozinho, nunca pela sonda de
 titulo sozinha, e nunca por cor de etapa do Actions: so pelo texto do log e pelo
-Search Console. E, no passe 3, tentar o `workflow_dispatch` uma vez e, se o
-classificador negar, cair na execucao agendada mais recente declarando a data da
-leitura, como a secao 6 passou a mandar.
+Search Console. E, no passe 3, nao gastar chamada no `workflow_dispatch` se o
+ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
+depois do deploy, como a secao 6 passou a mandar.
 
 
 ## 7b. Estado anterior (26/11/2026)
