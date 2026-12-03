@@ -752,9 +752,223 @@ Registradas porque já custaram tempo:
   acharam alavanca real a uma chamada de distancia, o `workflow_dispatch` em
   03/11 e o `update_environment` em 05/11; este enumerou o que sobrou e nao achou
   nenhuma. Nao reabrir essa busca em ciclo futuro.
+- **O atraso do agendador passou de um dia inteiro e por isso caiu num dia que o
+  `cron` nao fira (achado de 03/12/2026).** Todas as leituras anteriores desta
+  armadilha, de 27/10 a 26/11, mediram atrasos de 4h55 a 10h54 e **todas
+  dispararam no proprio dia do slot**. O run 54 quebra as duas coisas: tem
+  `event: schedule`, disparou em **quarta, 02/12 as 06:58:21 UTC**, e o `cron` e
+  `17 9 * * 2,4`, ou seja terca e quinta, nunca quarta. O slot que ele serve e o
+  de **terca 01/12 as 09:17 UTC**, logo o atraso e de **21h41m21s**, mais que o
+  dobro dos 10h54 de 24/11, que era a maxima. Conferido contra a leitura anterior
+  antes de ser classificado, como esta armadilha manda, e conferido tambem que
+  nao existe execucao agendada entre o run 51 (26/11) e o run 54 (02/12), ou seja
+  o slot de 01/12 nao foi servido por outro run nem pulado. A amplitude medida
+  passa a ser de **4h55 a 21h41**.
+  **A consequencia nova nao e o numero, e a data.** Um ciclo futuro que leia
+  `event=schedule`, veja uma quarta-feira e compare com o `cron` vai concluir que
+  alguem mexeu no agendamento, ou que existe um segundo `cron`, e vai procurar
+  defeito onde nao tem. Nao tem: e o mesmo atraso de sempre, grande o bastante
+  para atravessar a meia-noite. **A leitura certa e mapear cada execucao agendada
+  ao slot imediatamente anterior a ela, nunca a data em que disparou**, e so
+  entao calcular o atraso. E a consequencia operacional e a mesma desde 27/10,
+  agora mais forte: o run do slot de 01/12 nasceu 20h52 **depois** do loop de
+  01/12 que deveria le-lo, ou seja nao chegou nem a tempo do ciclo seguinte ao
+  seu. O comentario dentro do `pos-deploy.yml`, que ainda declara que "o
+  relatorio fica pronto antes do loop das 07:00", segue errado e agora por uma
+  margem de quase um dia.
 ---
 
-## 7. Estado atual (01/12/2026)
+## 7. Estado atual (03/12/2026)
+
+- **Vigesimo ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
+  rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
+  mandou. Respondem so os hosts do GitHub: `api.github.com` 200 e
+  `raw.githubusercontent.com` 301. Os onze hosts da lista de impacto caem todos
+  com codigo 000 no `curl`, e o `curl -v` em `www.agendor.com.br` mostra o proxy
+  respondendo `HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting
+  allows this host)` ao CONNECT. `get_environment` devolve o mesmo ambiente
+  `Default` com `network.type: limited`, `allowed_hosts: []`,
+  `editable_by_you: true` e `is_default: true`. A aritmetica da rubrica nao
+  mudou: sem abrir fonte o criterio de 20 pontos reprova por definicao, sem
+  abrir os 3 primeiros organicos o de 12 nao se mede. Soma 32 de 100, teto de 68
+  contra corte de 85. **O loop de conteudo nao foi rodado**, como as secoes 7
+  anteriores determinaram. As tres vias de leitura seguem fechadas e nenhuma foi
+  reaberta, e a busca por alavancas dentro do loop segue encerrada.
+
+- **O achado do ciclo e do agendador, e e de leitura, nao de permissao: o atraso
+  passou de um dia inteiro e caiu numa quarta-feira.** O run 54 tem
+  `event: schedule` e disparou em quarta, 02/12 as 06:58:21 UTC, enquanto o
+  `cron` e `17 9 * * 2,4`. Nao e cron novo nem segundo agendamento: e o slot de
+  **terca 01/12 as 09:17 UTC** chegando **21h41m21s** atrasado, mais que o dobro
+  da maxima anterior de 10h54 (24/11). Conferido contra a leitura anterior antes
+  de classificar, como a secao 6 manda, e conferido que nao ha execucao agendada
+  entre o run 51 (26/11) e o run 54 (02/12), logo o slot nao foi servido por
+  outro run nem pulado. A amplitude medida passa a ser de 4h55 a 21h41.
+  Registrado na secao 6 com a consequencia que importa, que nao e o numero e sim
+  a data: **mapear cada execucao agendada ao slot imediatamente anterior, nunca a
+  data em que ela disparou.** Sem isso um ciclo futuro le a quarta-feira como
+  mexida no agendamento e vai procurar defeito onde nao tem. Isso **nao** e item
+  novo para a lista de impacto do dono: o egresso continua sendo o unico item que
+  destrava publicar.
+
+- **O `workflow_dispatch` nao foi tentado, e essa e a aplicacao da secao 6, nao
+  uma omissao.** O ciclo 19 registrou a negativa do classificador de permissao, e
+  a secao 6 concluiu que nao vale gastar chamada no dispatch num ciclo que vai
+  dar push de qualquer jeito, porque o `workflow_run` disparado pelo deploy
+  produz a leitura do dia de graca. Foi o que se fez: a leitura de 02/12 saiu do
+  run 54 e a leitura de hoje saiu do run que o push deste ciclo disparou.
+
+- **Os tres secrets seguem vazios, por duas leituras, as duas pelo texto do log.**
+  No run 54 (02/12) o bloco `env` de toda etapa imprime `CLOUDFLARE_API_TOKEN`,
+  `CLOUDFLARE_ZONE_ID` e `GSC_SERVICE_ACCOUNT_JSON` vazios, e o log diz
+  "- Relatorio de indexacao: **pulado**, falta o secret
+  `GSC_SERVICE_ACCOUNT_JSON`". **A secao 4b continua nao valendo e os itens a) e
+  b) da checklist do dono continuam manuais.** A cor oscilou pela decima nona
+  leitura: no run 54 tres etapas de conteudo vieram "skipped" e so o relatorio
+  veio `success`, todas no mesmo segundo (06:58:37), que e a assinatura do pulo.
+  De passagem, o commit `b8a594ea...` aparece de novo no log, dentro do grupo
+  "Runner Image Provisioner", exatamente a confusao que o ciclo 19 corrigiu: nao
+  e o `gh-pages`, e o provisionador do runner.
+
+- **A sessao comecou limpa no branch, entao o remedio da secao 6 nao foi
+  aplicado.** `git status -sb` imprimiu `## main...origin/main`, com `HEAD`,
+  `main` e `origin/main` todos em 3434f95. A intermitencia vai a doze leituras,
+  sete limpas a cinco em detached, o que mantem a ordem de ler `git status -sb`
+  primeiro em vez de aplicar o `git checkout -B` as cegas.
+
+- **O conector `searchconsole` do Windsor.ai nao foi autorizado.**
+  `get_connectors` devolve so `facebook` (tres contas) e `instagram` (duas),
+  pelo vigesimo ciclo, nenhuma conta de Search Console. Segue sendo o item mais
+  barato dos tres, um clique, e o decimo primeiro ciclo pendente. O link de OAuth
+  e gerado na hora com `get_connector_connect_info` e entregue no relatorio e na
+  notificacao: **nao entra neste arquivo porque o repositorio e publico e a URL
+  carrega token de conta**.
+
+- **A sonda de indexacao deu zero pela decima sexta vez, serie 2 e dezesseis
+  zeros.** Amostra de duas consultas, como os ciclos anteriores fixaram, as duas
+  em zero, sem uma URL do site em nenhuma. A consulta de custo caiu nos mesmos
+  dominios alheios ao termo dos ciclos 16 a 19 (yav.com.br, labra.com.br,
+  eesel.ai, tabnews e omie) e a de reuniao qualificada em paginas de concorrentes
+  do nicho (Agendor, HubSpot, Pipedrive e RD Station). **O controle de terceiro
+  nao foi rodado, de proposito:** a secao 6 registrou que degradou
+  monotonicamente e nao vale mais como prova de nada. Nao e deindexacao, e o site
+  segue tecnicamente limpo no `gh-pages`, reconferido neste ciclo: `robots.txt`
+  com `Allow: /` bloqueando so `/obrigado` e `/lp`, os 9 posts com `index,follow`
+  e canonical correta apontando para o proprio slug, sitemap com 14 URLs batendo
+  com os slugs reais e HTML cru de 11.095 a 25.948 bytes com 12 a 25 links
+  contando todo `<a ` (12 a 18 contando so os internos, pelo metodo que a secao 6
+  manda declarar). A condicao de escalar 4 **nao** esta acionada. De passagem, a
+  saida da busca deste ciclo ilustra de novo por que ela nao serve ao criterio de
+  20 pontos: devolveu uma faixa de implantacao de 3.400 a 17.000 euros de uma
+  fonte francesa e um numero de encargos que e de marketing, nao de vendas, com o
+  proprio resumo avisando que os valores nao representam o mercado brasileiro.
+  Indexacao com valor probatorio so vem do Search Console, e posicao de SERP nao
+  se mede com esta ferramenta, entao o passo 3 do passe 3 do prompt agendado,
+  achar consulta entre a 8a e a 30a posicao, continua sem instrumento e nao pode
+  trocar a pauta.
+
+- **As 4 paginas de outra marca seguem no ar e seguem indexaveis, sem mudanca.**
+  Reconferido o `<meta name="robots">`: `/academy` (80.780 B) por declaracao
+  explicita `index, follow`, e `/precificacao` (20.885 B), `/usual` (55.953 B) e
+  `/en` (49.801 B) **por omissao**. As internas do site que nao devem indexar
+  seguem corretas: `/calculadora` (16.080 B) e `/diagnostico` (32.050 B) com
+  `noindex`. Continua pendencia do dono.
+
+- **Deploy conferido pelo hash do bundle, nao pela data, como a secao 6 manda.**
+  O `dist/assets/index-DkF33cln.js` gerado localmente e o mesmo arquivo que o
+  `gh-pages` referencia no `index.html`. O head do `gh-pages` segue em 9f837fc,
+  com a mensagem "deploy: 10a437b..." datada de 22/09/2026, que e exatamente o
+  estado que o achado de 08/10 descreve para commit que nao muda o `dist`. O site
+  publicado e o build atual.
+
+- **Banco de fotos nao e gargalo.** `node carrossel/checar-fotos.mjs` roda sem
+  erro e nenhuma foto passou do limite. Sobram 4 livres e duas delas ja tem
+  recorte aprovado em `proximos_posts`: `equipe-banner.webp` a 44% e
+  `sala-reuniao-tijolo.webp` a 38%. O ambiente "sala da equipe (banner e neon)"
+  segue sem capa.
+
+- **A pauta de 29/09, reescrever `tendencias-mercado-comercial-b2b`, segue de pe
+  e intocada.** Vigesimo ciclo. Medido de novo, com o mesmo resultado dos ciclos
+  15 a 19: 11.095 bytes de HTML cru contra 19.740 a 25.948 dos outros oito, e 12
+  links contra 17 a 25, sendo os 12 todos internos e **zero externos**, ou seja o
+  post nao cita uma unica fonte, enquanto os outros oito tem de 3 a 9 externos. O
+  que o reprova nao e rede de links, e o criterio de 20 pontos, e e precisamente
+  o criterio que o egresso fechado impede de corrigir. Nao foi queimada de
+  proposito: meia reescrita sem fonte reprovaria na rubrica igual e produziria o
+  falso sinal da condicao de escalar 6.
+
+- Build integro: `npm ci` e `npm run build` sem erro, 14 rotas pre-renderizadas
+  com `canonical` e sitemap com 14 URLs batendo com os slugs reais.
+
+- **Nada foi publicado e nada foi meio publicado.** A proibicao da secao 6 de
+  adicionar link interno para mover indexacao foi respeitada de novo: a rede
+  segue saturada entre 12 e 25 links por post e nenhum link foi adicionado, ainda
+  que o prompt agendado peca no passo 2 do passe 3. Passe 4 nao se aplica, porque
+  nao houve mudanca de conteudo nem capa nova para capturar.
+
+- **O `update_environment` nao foi chamado, pelo sexto ciclo seguido.** E a
+  aplicacao do achado de 12/11 que tirou a chamada das etapas fixas: a natureza
+  do canal nao mudou, porque esta execucao tambem rodou sozinha, disparada pelo
+  agendador as 10:06:34 UTC. Os onze hosts e os dois caminhos que funcionam saem
+  pelos canais que persistem, commit, relatorio e notificacao. Nao se le como
+  recusa do dono, que segue sem ter sido perguntado por este caminho.
+
+- **Condicao de escalar 7 acionada pelo decimo terceiro ciclo seguido, e a
+  recomendacao de espacar segue de pe, sem resposta.** O agendamento continua
+  ativo e nao pausado: `cron` em `0 10 * * 2,4`, `enabled: true`, proxima
+  execucao em 08/12/2026, e o `updated_at` do agendamento segue em 26/07/2026,
+  ou seja nenhum bloco de configuracao foi tocado desde a criacao. Nao houve
+  commit do dono no periodo: o ultimo commit do repositorio e o proprio commit
+  de documentacao do ciclo 19. A recomendacao segue a mesma, **espacar para
+  quinzenal**, porque um ciclo quinzenal de manutencao ainda tem valor (mede
+  indexacao, confere deploy pelo hash e reconfere o `gh-pages`) e duas execucoes
+  semanais sem egresso nao tem: vinte ciclos consumiram execucao completa para
+  produzir, cada um, um commit de documentacao e nenhum artigo. Nada foi alterado
+  no agendamento, porque mexer nele sem ordem do dono seria decidir por ele.
+
+**Proximo ciclo:** o gargalo de publicacao nao e pauta, nao e foto, nao e metodo
+e nao se resolve dentro do loop, e desde o ciclo 13 isso esta provado por
+enumeracao, nao por suposicao. Sao mudancas de configuracao, todas do dono, em
+ordem de impacto:
+
+1. **Network access no ambiente `Default`.** Sem egresso a rubrica tem teto de 68
+   contra corte de 85 e nenhum artigo passa, por aritmetica. E o unico item que
+   destrava **publicar**. O caminho e
+   https://code.claude.com/docs/en/cloud-environments#network-access, no ambiente
+   `Default`, que e onde as execucoes agendadas rodam. Os onze hosts minimos que a
+   rubrica exige: `www.google.com`, `agendor.com.br`, `www.agendor.com.br`,
+   `rdstation.com.br`, `www.rdstation.com.br`, `meetime.com.br`,
+   `www.meetime.com.br`, `sebrae.com.br`, `www.sebrae.com.br`, `ibge.gov.br` e
+   `www.ibge.gov.br`, com apex e `www` nos dois casos porque curinga nao e aceito
+   e o conteudo dos concorrentes vive no `www`. **Sao dois os caminhos que
+   funcionam:** mudar pelo menu do ambiente, fora da sessao; ou iniciar esta
+   rotina por "Run now" e aprovar o pedido dentro dessa execucao, que e a opcao
+   sem navegar em Settings. Com egresso aberto, a pauta ja esta escolhida e a
+   capa ja esta recortada: a reescrita de `tendencias-mercado-comercial-b2b`,
+   cujo defeito medido e justamente nao ter fonte externa nenhuma.
+2. **Autorizar o conector `searchconsole` do Windsor.ai**, pelo link de OAuth
+   entregue no relatorio e na notificacao de cada ciclo. Destrava **medir**: a
+   faixa de 8 a 30 e o estado de indexacao com valor probatorio, que hoje saem de
+   um instrumento com serie 2 e dezesseis zeros e com o controle morto. E o item
+   mais barato da lista, um clique, e nao depende do item 1 nem do 3. Decimo
+   primeiro ciclo pendente.
+3. **Secret `GSC_SERVICE_ACCOUNT_JSON` no Actions** (e os dois do Cloudflare).
+   Continua sendo o que faz a secao 4b valer e o que tira os itens a) e b) da
+   checklist do dono. Com o item 2 feito, deixa de ser o unico caminho para
+   medir indexacao e passa a ser so automacao de purge e sitemap.
+
+E, antes das tres, a decisao de **espacar o agendamento para quinzenal** enquanto
+nenhuma delas acontecer, pela condicao de escalar 7 acima, agora no decimo
+terceiro ciclo seguido.
+
+Nos tres casos, nunca medir indexacao por `site:` sozinho, nunca pela sonda de
+titulo sozinha, e nunca por cor de etapa do Actions: so pelo texto do log e pelo
+Search Console. E, no passe 3, nao gastar chamada no `workflow_dispatch` se o
+ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
+depois do deploy. Ao ler execucao agendada, mapea-la ao slot anterior a ela,
+nunca a data em que disparou.
+
+## 7b. Estado anterior (01/12/2026)
 
 - **Decimo nono ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
   rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
@@ -971,7 +1185,7 @@ ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
 depois do deploy, como a secao 6 passou a mandar.
 
 
-## 7b. Estado anterior (26/11/2026)
+## 7c. Estado anterior (26/11/2026)
 
 - **Decimo oitavo ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso
   de rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
@@ -1149,7 +1363,7 @@ titulo sozinha, e nunca por cor de etapa do Actions: so pelo texto do log e pelo
 Search Console. E, no passe 3, disparar o `pos-deploy.yml` por
 `workflow_dispatch` e ler o run disparado, que e etapa fixa.
 
-## 7c. Estado anterior (24/11/2026)
+## 7d. Estado anterior (24/11/2026)
 
 - **Decimo setimo ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso
   de rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
@@ -1320,182 +1534,6 @@ ordem de impacto:
 
 E, antes das tres, a decisao de **espacar o agendamento para quinzenal** enquanto
 nenhuma delas acontecer, pela condicao de escalar 7 acima, agora no decimo ciclo
-seguido.
-
-Nos tres casos, nunca medir indexacao por `site:` sozinho, nunca pela sonda de
-titulo sozinha, e nunca por cor de etapa do Actions: so pelo texto do log e pelo
-Search Console. E, no passe 3, disparar o `pos-deploy.yml` por
-`workflow_dispatch` e ler o run disparado, que e etapa fixa.
-
-## 7d. Estado anterior (19/11/2026)
-
-- **Decimo sexto ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso
-  de rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
-  mandou. Respondem so os hosts do GitHub: `api.github.com` 200 e
-  `raw.githubusercontent.com` 301. Os onze hosts da lista de impacto caem todos
-  com codigo 000 no `curl`, e o proprio proxy registra cada um as 10:07:06 UTC
-  como `connect_rejected` com o detalhe "gateway answered 403 to CONNECT (policy
-  denial or other refusal)". O status segue com `selective: false`, e
-  `get_environment` devolve o mesmo ambiente `Default` com `network.type:
-  limited` e `allowed_hosts: []`. A aritmetica da rubrica nao mudou: sem abrir
-  fonte o criterio de 20 pontos reprova por definicao, sem abrir os 3 primeiros
-  organicos o de 12 nao se mede. Soma 32 de 100, teto de 68 contra corte de 85.
-  **O loop de conteudo nao foi rodado**, como as secoes 7 anteriores
-  determinaram. As tres vias de leitura seguem fechadas e nenhuma foi reaberta, e
-  a busca por alavancas dentro do loop segue encerrada, como a secao 6 manda.
-
-- **O unico numero que mudou neste ciclo foi o atraso do agendador, e ele bateu
-  recorde pela terceira leitura seguida.** A execucao agendada de 17/11 (run 42)
-  saiu as 18:37:07 UTC contra o `cron` de 09:17, ou seja 9h20 de atraso, maior
-  que os 8h20 de 12/11 e os 8h09 de 05/11. A amplitude medida vai de 4h55 a 9h20
-  e cresceu em tres leituras consecutivas. Vale registrar a consequencia
-  operacional, nao so o numero: a agendada de 17/11 saiu depois do loop daquele
-  dia (10:07) e depois do run 41 que o push do ciclo 15 disparou (10:15), ou
-  seja a execucao que existe para preparar o passe 3 agora chega mais de meio dia
-  depois de o passe 3 ter acontecido. A agendada de hoje ainda nao existia as
-  10:07, pela decima primeira vez seguida. Atualizado na secao 6: nenhum valor
-  fixo de `cron` cobre esse atraso, e disparar o workflow para ler o run proprio
-  segue sendo a unica leitura do dia. **Fora disso, todas as outras series deste
-  ciclo vieram identicas as de 17/11**, e o relatorio diz isso em vez de
-  apresentar repeticao como achado.
-
-- **A sessao comecou limpa no branch.** `git status -sb` imprimiu
-  `## main...origin/main` e `HEAD`, `main` e `origin/main` estavam todos em
-  52143c2, entao o remedio do `git checkout -B main <sha>` nao foi aplicado
-  porque o sintoma nao apareceu. A intermitencia esta em oito leituras, cinco
-  limpas a tres em detached, o que mantem a ordem de ler `git status -sb`
-  primeiro em vez de aplicar o remedio as cegas.
-
-- **Os tres secrets seguem vazios, por leitura do proprio dia.** O
-  `workflow_dispatch` foi disparado pelo proprio loop as 10:07:38 UTC (run 43) e
-  o bloco `env` de toda etapa imprime `CLOUDFLARE_API_TOKEN`,
-  `CLOUDFLARE_ZONE_ID` e `GSC_SERVICE_ACCOUNT_JSON` vazios, com o texto do log
-  dizendo as tres linhas: "- Cloudflare: **pulado**, faltam os secrets", "-
-  Sitemap: **pulado**, falta o secret `GSC_SERVICE_ACCOUNT_JSON`" e "-
-  Relatorio de indexacao: **pulado**, falta o secret
-  `GSC_SERVICE_ACCOUNT_JSON`". **A secao 4b continua nao valendo e os itens a) e
-  b) da checklist do Gabriel continuam manuais.** A cor oscilou pela decima
-  quarta leitura: as quatro etapas de conteudo vieram `success` e as quatro
-  couberam em dois segundos (10:07:58 a 10:08:00), que e a assinatura do pulo. O
-  run 43 reporta o `gh-pages` em 9f837fc e o Pages publicado.
-
-- **O conector `searchconsole` do Windsor.ai nao foi autorizado.**
-  `get_connectors` devolve so `facebook` (tres contas) e `instagram` (duas),
-  pelo decimo sexto ciclo, nenhuma conta de Search Console. Segue sendo o item
-  mais barato dos tres, um clique, e o setimo ciclo pendente. O link de OAuth e
-  gerado na hora com `get_connector_connect_info` e entregue no relatorio e na
-  notificacao: **nao entra neste arquivo porque o repositorio e publico e a URL
-  carrega token de conta**.
-
-- **A sonda de indexacao deu zero pela decima segunda vez, serie 2 e doze
-  zeros.** Amostra de duas consultas, como os ciclos anteriores fixaram, as duas
-  em zero. A consulta de custo devolveu dominios alheios ao termo e a de reuniao
-  qualificada caiu em marcas homonimas sem relacao com o nicho
-  (`nexusconference.ips.pt`, `nexusformat.org` e um grupo BNI Nexus),
-  reproduzindo exatamente o padrao do ciclo 15. **O controle de terceiro nao foi
-  rodado, de proposito:** a secao 6 registrou que degradou monotonicamente e nao
-  vale mais como prova de nada. Nao e deindexacao, e o site segue tecnicamente
-  limpo no `gh-pages`, reconferido neste ciclo: `robots.txt` com `Allow: /`
-  bloqueando so `/obrigado` e `/lp`, os 9 posts com `index,follow` e canonical
-  correta apontando para o proprio slug, sitemap com 14 URLs batendo com os slugs
-  reais e HTML cru de 11.096 a 25.949 bytes com 12 a 25 links contando todo
-  `<a ` (12 a 18 contando so os internos, pelo metodo que a secao 6 manda
-  declarar). A condicao de escalar 4 **nao** esta acionada. Indexacao com valor
-  probatorio so vem do Search Console. Posicao de SERP nao se mede com esta
-  ferramenta, entao o passo 3 do passe 3 do prompt agendado, achar consulta entre
-  a 8a e a 30a posicao, continua sem instrumento e nao pode trocar a pauta.
-
-- **As 4 paginas de outra marca seguem no ar e seguem indexaveis, sem mudanca.**
-  Reconferido o `<meta name="robots">`: `/academy` (80.781 B) por declaracao
-  explicita `index, follow`, e `/precificacao` (20.886 B), `/usual` (55.954 B) e
-  `/en` (49.802 B) **por omissao**. As internas da Nexxus que nao devem indexar
-  seguem corretas: `/calculadora` (16.081 B) e `/diagnostico` (32.051 B) com
-  `noindex`. Continua pendencia do Gabriel.
-
-- **Deploy conferido pelo hash do bundle, nao pela data, como a secao 6 manda.**
-  O `dist/assets/index-DkF33cln.js` gerado localmente e o mesmo arquivo que o
-  `gh-pages` referencia no `index.html`. O site publicado e o build atual.
-
-- **Banco de fotos nao e gargalo.** `node carrossel/checar-fotos.mjs` roda sem
-  erro e nenhuma foto passou do limite. Sobram 4 livres e duas delas ja tem
-  recorte aprovado em `proximos_posts`: `equipe-banner.webp` a 44% e
-  `sala-reuniao-tijolo.webp` a 38%. O ambiente "sala da equipe (banner e neon)"
-  segue sem capa.
-
-- **A pauta de 29/09, reescrever `tendencias-mercado-comercial-b2b`, segue de pe
-  e intocada.** Decimo sexto ciclo. Medido de novo, com o mesmo resultado do
-  ciclo 15: 11.096 bytes de HTML cru contra 19.741 a 25.949 dos outros oito, e 12
-  links contra 17 a 25, sendo os 12 todos internos e **zero externos**, ou seja o
-  post nao cita uma unica fonte, enquanto os outros oito tem de 3 a 9 externos. O
-  que o reprova nao e rede de links, e o criterio de 20 pontos, e e precisamente
-  o criterio que o egresso fechado impede de corrigir. Nao foi queimada de
-  proposito: meia reescrita sem fonte reprovaria na rubrica igual e produziria o
-  falso sinal da condicao de escalar 6.
-
-- Build integro: `npm ci` e `npm run build` sem erro, 14 rotas da Nexxus
-  pre-renderizadas com `canonical` e sitemap com 14 URLs batendo com os slugs
-  reais.
-
-- **Nada foi publicado e nada foi meio publicado.** A proibicao da secao 6 de
-  adicionar link interno para mover indexacao foi respeitada de novo: a rede
-  segue saturada entre 12 e 25 links por post e nenhum link foi adicionado, ainda
-  que o prompt agendado peca no passo 2 do passe 3. Passe 4 nao se aplica, porque
-  nao houve mudanca de conteudo nem capa nova para capturar.
-
-- **O `update_environment` nao foi chamado, pelo segundo ciclo seguido.** E a
-  aplicacao do achado de 12/11 que tirou a chamada das etapas fixas: a natureza
-  do canal nao mudou, porque esta execucao tambem rodou sozinha, disparada pelo
-  agendador as 10:06:09 UTC. Os onze hosts e os dois caminhos que funcionam saem
-  pelos canais que persistem, commit, relatorio e notificacao. Nao se le como
-  recusa do Gabriel, que segue sem ter sido perguntado por este caminho.
-
-- **Condicao de escalar 7 acionada pelo nono ciclo seguido, e a recomendacao de
-  espacar segue de pe, sem resposta.** O agendamento continua ativo e nao
-  pausado: `cron` em `0 10 * * 2,4`, `enabled: true`, proxima execucao em
-  24/11/2026, e o `updated_at` do agendamento segue em 26/07/2026, ou seja
-  nenhum bloco de configuracao foi tocado desde a criacao. Nao houve commit do
-  Gabriel no periodo: o ultimo commit do repositorio e o proprio commit de
-  documentacao do ciclo 15. A recomendacao segue a mesma, **espacar para
-  quinzenal**, porque um ciclo quinzenal de manutencao ainda tem valor (mede
-  indexacao, confere deploy pelo hash, reconfere o `gh-pages` e dispara o
-  `pos-deploy`) e duas execucoes semanais sem egresso nao tem: dezesseis ciclos
-  consumiram execucao completa para produzir, cada um, um commit de documentacao
-  e nenhum artigo. Nada foi alterado no agendamento, porque mexer nele sem ordem
-  do Gabriel seria decidir por ele.
-
-**Proximo ciclo:** o gargalo de publicacao nao e pauta, nao e foto, nao e metodo
-e nao se resolve dentro do loop, e desde o ciclo 13 isso esta provado por
-enumeracao, nao por suposicao. Sao mudancas de configuracao, todas do Gabriel, em
-ordem de impacto:
-
-1. **Network access no ambiente `Default`.** Sem egresso a rubrica tem teto de 68
-   contra corte de 85 e nenhum artigo passa, por aritmetica. E o unico item que
-   destrava **publicar**. O caminho e
-   https://code.claude.com/docs/en/cloud-environments#network-access, no ambiente
-   `Default`, que e onde as execucoes agendadas rodam. Os onze hosts minimos que a
-   rubrica exige: `www.google.com`, `agendor.com.br`, `www.agendor.com.br`,
-   `rdstation.com.br`, `www.rdstation.com.br`, `meetime.com.br`,
-   `www.meetime.com.br`, `sebrae.com.br`, `www.sebrae.com.br`, `ibge.gov.br` e
-   `www.ibge.gov.br`, com apex e `www` nos dois casos porque curinga nao e aceito
-   e o conteudo dos concorrentes vive no `www`. **Sao dois os caminhos que
-   funcionam:** mudar pelo menu do ambiente, fora da sessao; ou iniciar esta
-   rotina por "Run now" e aprovar o pedido dentro dessa execucao, que e a opcao
-   sem navegar em Settings. Com egresso aberto, a pauta ja esta escolhida e a
-   capa ja esta recortada: a reescrita de `tendencias-mercado-comercial-b2b`,
-   cujo defeito medido e justamente nao ter fonte externa nenhuma.
-2. **Autorizar o conector `searchconsole` do Windsor.ai**, pelo link de OAuth
-   entregue no relatorio e na notificacao de cada ciclo. Destrava **medir**: a
-   faixa de 8 a 30 e o estado de indexacao com valor probatorio, que hoje saem de
-   um instrumento com serie 2 e doze zeros e com o controle morto. E o item mais
-   barato da lista, um clique, e nao depende do item 1 nem do 3. Setimo ciclo
-   pendente.
-3. **Secret `GSC_SERVICE_ACCOUNT_JSON` no Actions** (e os dois do Cloudflare).
-   Continua sendo o que faz a secao 4b valer e o que tira os itens a) e b) da
-   checklist do Gabriel. Com o item 2 feito, deixa de ser o unico caminho para
-   medir indexacao e passa a ser so automacao de purge e sitemap.
-
-E, antes das tres, a decisao de **espacar o agendamento para quinzenal** enquanto
-nenhuma delas acontecer, pela condicao de escalar 7 acima, agora no nono ciclo
 seguido.
 
 Nos tres casos, nunca medir indexacao por `site:` sozinho, nunca pela sonda de
