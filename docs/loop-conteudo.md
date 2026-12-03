@@ -816,16 +816,26 @@ Registradas porque já custaram tempo:
   a secao 6 concluiu que nao vale gastar chamada no dispatch num ciclo que vai
   dar push de qualquer jeito, porque o `workflow_run` disparado pelo deploy
   produz a leitura do dia de graca. Foi o que se fez: a leitura de 02/12 saiu do
-  run 54 e a leitura de hoje saiu do run que o push deste ciclo disparou.
+  run 54 e a leitura de hoje saiu do run 55, que o push deste ciclo disparou as
+  10:16. Nenhuma chamada foi gasta no dispatch e a leitura do dia saiu igual.
 
 - **Os tres secrets seguem vazios, por duas leituras, as duas pelo texto do log.**
   No run 54 (02/12) o bloco `env` de toda etapa imprime `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ZONE_ID` e `GSC_SERVICE_ACCOUNT_JSON` vazios, e o log diz
   "- Relatorio de indexacao: **pulado**, falta o secret
-  `GSC_SERVICE_ACCOUNT_JSON`". **A secao 4b continua nao valendo e os itens a) e
-  b) da checklist do dono continuam manuais.** A cor oscilou pela decima nona
-  leitura: no run 54 tres etapas de conteudo vieram "skipped" e so o relatorio
-  veio `success`, todas no mesmo segundo (06:58:37), que e a assinatura do pulo.
+  `GSC_SERVICE_ACCOUNT_JSON`". **E a leitura de hoje, do run 55 que o push deste
+  ciclo disparou as 10:16, diz a mesma coisa com as tres linhas completas:**
+  "- Cloudflare: **pulado**, faltam os secrets `CLOUDFLARE_API_TOKEN` e
+  `CLOUDFLARE_ZONE_ID`", "- Sitemap: **pulado**, falta o secret
+  `GSC_SERVICE_ACCOUNT_JSON`" e "- Relatorio de indexacao: **pulado**, falta o
+  secret `GSC_SERVICE_ACCOUNT_JSON`", com o bloco `env` imprimindo os tres
+  vazios. **A secao 4b continua nao valendo e os itens a) e b) da checklist do
+  dono continuam manuais.** A cor oscilou pela vigesima leitura, e o par deste
+  ciclo e mais um contraexemplo curto: no run 54 tres etapas de conteudo vieram
+  "skipped" e so o relatorio veio `success`, todas no mesmo segundo (06:58:37), e
+  no run 55, mesma configuracao e mesmos secrets ausentes, **as quatro vieram
+  `success`**, tambem dentro de um segundo (10:16:40 a 10:16:41), que e a
+  assinatura do pulo nos dois casos.
   De passagem, o commit `b8a594ea...` aparece de novo no log, dentro do grupo
   "Runner Image Provisioner", exatamente a confusao que o ciclo 19 corrigiu: nao
   e o `gh-pages`, e o provisionador do runner.
