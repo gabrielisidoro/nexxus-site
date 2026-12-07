@@ -28,7 +28,7 @@ export const site = {
   // ----- Redes sociais (preencha as URLs reais) ------------------------------
   social: {
     instagram: 'https://www.instagram.com/nexxus.inc/',
-    linkedin: 'https://linkedin.com/company/', // [INSERIR]
+    linkedin: 'https://www.linkedin.com/company/nexxus-ag%C3%AAncia/',
     youtube: '', // opcional
   },
 } as const

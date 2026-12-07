@@ -390,6 +390,7 @@ Atuação: Brasil, para empresas B2B. Também atende empresas de brasileiros no 
 Endereço: Edifício Capital Corporate Office, ao lado do Shopping Morumbi, São Paulo, SP.
 Contato: ${BASE}/contato (diagnóstico comercial gratuito, resposta em até 12 horas).
 Instagram: https://www.instagram.com/nexxus.inc/
+LinkedIn: https://www.linkedin.com/company/nexxus-ag%C3%AAncia/
 
 ## Serviços
 

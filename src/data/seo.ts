@@ -39,6 +39,7 @@ export const organizationSchema = {
   },
   sameAs: [
     'https://www.instagram.com/nexxus.inc/',
+    'https://www.linkedin.com/company/nexxus-ag%C3%AAncia/',
   ],
   foundingDate: '2022',
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 10 },
