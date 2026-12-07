@@ -115,9 +115,11 @@ a Nexxus aparece e em que posição. É o Search Console da busca em IA.
 - como estruturar o comercial de uma empresa B2B
 
 **O que pesa mais e não é código: presença fora do site.** A IA confia no que
-outros sites dizem da empresa. Em 07/12 não existia página da Nexxus no
-LinkedIn encontrável em busca, nem perfil em diretório de agências ou no
-Reclame Aqui. Cada perfil novo e verificado entra no `sameAs` do
+outros sites dizem da empresa. A página da empresa no LinkedIn é
+`linkedin.com/company/nexxus-ag%C3%AAncia` (ligada ao site em 07/12), mas o
+setor está como "Marketing" e a visão geral está vazia: a descrição precisa
+dizer terceirização comercial B2B. Ainda não há perfil em diretório de
+agências nem no Reclame Aqui. Cada perfil novo e verificado entra no `sameAs` do
 `organizationSchema` em `src/data/seo.ts` (só URL real, nunca suposta).
 
 ---
