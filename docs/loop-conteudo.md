@@ -827,7 +827,23 @@ Registradas porque já custaram tempo:
   margem de quase um dia.
 ---
 
-## 7. Estado atual (03/12/2026)
+## 7. Estado atual (03/12/2026, com atualização de 07/12/2026)
+
+**Atualização de 07/12/2026, feita localmente (vale sobre o resto desta seção):**
+
+- **A seção 4b vale a partir de agora.** Os secrets `CLOUDFLARE_API_TOKEN` e
+  `CLOUDFLARE_ZONE_ID` existem, e o Search Console autentica **sem secret**,
+  por Workload Identity Federation (setup em `docs/pos-deploy.md`). O run
+  47888586944 mostrou cache purgado, sitemap reenviado, IndexNow com 15 URLs e
+  o relatório de indexação completo (14 de 15 com PASS). Os itens a) e b) da
+  checklist do Gabriel (purge e sitemap) **saem da checklist**. O item 3 da
+  lista de pendências abaixo ("Secret `GSC_SERVICE_ACCOUNT_JSON`") está
+  **resolvido de outro jeito**: não pedir mais esse secret.
+- A única URL fora do índice em 07/12 era
+  `/blog/quanto-tempo-terceirizacao-comercial-da-resultado` ("Detectada, mas
+  não indexada no momento"); a indexação foi solicitada à mão no mesmo dia.
+- Post novo publicado localmente em 07/12: `como-definir-meta-de-vendas-2027`.
+- O bloqueio de egresso do ambiente `Default` continua sendo decisão do Gabriel.
 
 - **Vigesimo ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
   rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
