@@ -4,7 +4,7 @@ export const post: Post = {
   slug: 'quanto-custa-terceirizar-time-de-vendas',
   title: 'Quanto custa terceirizar o time de vendas em 2026',
   excerpt:
-    'Ninguém no setor publica número. Aqui está a conta aberta dos dois lados: o custo real de um time comercial CLT em 2026, o que muda conforme o regime tributário, os três modelos de cobrança da terceirização e os cenários em que terceirizar não compensa.',
+    'A conta aberta: o custo real de um time comercial CLT em 2026, o peso do regime tributário, os três modelos de cobrança da terceirização e quando não compensa.',
   date: '2026-07-26',
   updated: '2026-09-10',
   readingMinutes: 9,

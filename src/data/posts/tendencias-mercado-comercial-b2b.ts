@@ -4,7 +4,7 @@ export const post: Post = {
   slug: 'tendencias-mercado-comercial-b2b',
   title: 'Tendências do mercado comercial B2B: o que muda na forma de vender',
   excerpt:
-    'Vendas consultivas, dados no centro da decisão e processos bem definidos. O improviso está perdendo espaço, e quem estrutura a operação sai na frente. Veja o que está mudando no comercial B2B.',
+    'Vendas consultivas, dados no centro da decisão e processo definido. O improviso perde espaço, e quem estrutura a operação sai na frente no comercial B2B.',
   date: '2026-06-02',
   updated: '2026-08-25',
   readingMinutes: 7,

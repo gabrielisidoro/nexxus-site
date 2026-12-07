@@ -330,22 +330,22 @@ export const paginasSeo: Record<string, PaginaSeo> = {
   '/': {
     title: 'Terceirização e Estruturação Comercial B2B | Nexxus',
     description:
-      'Pare de contratar vendedor CLT ou PJ e torcer. A Nexxus monta e opera sua equipe comercial completa (SDR, Hunter e Closer) com método e dados, com a operação no ar em 20 dias. Diagnóstico gratuito.',
+      'Pare de contratar vendedor e torcer. A Nexxus monta e opera seu time comercial B2B (SDR, Hunter e Closer) com método, no ar em 20 dias. Diagnóstico gratuito.',
   },
   '/servicos': {
     title: 'Terceirização Comercial, Mentoria e Estruturação de Vendas | Nexxus',
     description:
-      'Terceirize seu comercial com squad SDR, Hunter e Closer em 20 dias. Ou estruture o time interno com ICP, playbook e CRM. Conheça as 3 frentes da Nexxus para vendas B2B com previsibilidade.',
+      'Terceirize o comercial com squad SDR, Hunter e Closer em 20 dias, ou estruture o time interno com ICP, playbook e CRM. Conheça as frentes da Nexxus.',
   },
   '/sobre': {
     title: 'Sobre a Nexxus | Empresa de Terceirização Comercial em São Paulo',
     description:
-      'Conheça a Nexxus, empresa especializada em terceirização comercial e estruturação de vendas B2B, com sede no Edifício Capital Corporate Office em São Paulo. Método próprio, time dedicado e governança por dados.',
+      'A Nexxus é uma empresa de terceirização comercial e estruturação de vendas B2B em São Paulo, no Edifício Capital Corporate Office. Método próprio e dados.',
   },
   '/blog': {
     title: 'Blog de Vendas B2B e Estruturação Comercial | Nexxus',
     description:
-      'Artigos práticos sobre terceirização comercial, SDR, Hunter e Closer, prospecção outbound, CRM, playbook e como escalar vendas B2B com método. Conteúdo da equipe Nexxus.',
+      'Artigos práticos sobre terceirização comercial, SDR, Hunter e Closer, prospecção outbound, CRM e playbook para escalar vendas B2B com método.',
   },
   '/contato': {
     title: 'Diagnóstico Comercial Gratuito | Fale com a Nexxus',
