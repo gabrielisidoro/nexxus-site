@@ -5,4 +5,36 @@ Allow: /
 Disallow: /obrigado
 Disallow: /lp
 
+# Robôs de BUSCA das IAs: leem a página para citar a Nexxus na resposta
+# (ChatGPT, Perplexity, Claude). Diferente dos robôs de TREINO.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /obrigado
+Disallow: /lp
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /obrigado
+Disallow: /lp
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /obrigado
+Disallow: /lp
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /obrigado
+Disallow: /lp
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /obrigado
+Disallow: /lp
+
+User-agent: Claude-User
+Allow: /
+Disallow: /obrigado
+Disallow: /lp
+
 Sitemap: https://nexxusagencia.com.br/sitemap.xml

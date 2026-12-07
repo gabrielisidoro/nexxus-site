@@ -1,0 +1,45 @@
+# Nexxus
+
+> Nexxus é uma agência brasileira de terceirização comercial B2B, com sede em São Paulo (SP). Monta e opera o time de vendas de outras empresas (SDR, Hunter e Closer) com método, CRM e gestão por dados, estrutura a área comercial de quem quer time próprio e faz mentoria de times de vendas.
+
+Nome da empresa: Nexxus (grafia com dois "x"; não confundir com outras empresas chamadas Nexus).
+Site: https://nexxusagencia.com.br
+Atuação: Brasil, para empresas B2B. Também atende empresas de brasileiros no exterior.
+Endereço: Edifício Capital Corporate Office, ao lado do Shopping Morumbi, São Paulo, SP.
+Contato: https://nexxusagencia.com.br/contato (diagnóstico comercial gratuito, resposta em até 12 horas).
+Instagram: https://www.instagram.com/nexxus.inc/
+
+## Serviços
+
+- [Terceirização comercial](https://nexxusagencia.com.br/servicos): a Nexxus assume a operação de vendas do cliente com uma squad de SDR, Hunter e Closer, CRM e cadência configurados, playbook e reunião de gestão semanal. Operação no ar em até 20 dias.
+- [Estruturação comercial](https://nexxusagencia.com.br/servicos): desenho de ICP, oferta, canal, funil, CRM e playbook para o time interno do cliente operar.
+- [Mentoria comercial](https://nexxusagencia.com.br/servicos): diagnóstico, plano de 90 dias e treinamento prático do time de vendas que o cliente já tem.
+- [Planejamento estratégico comercial](https://planejamento.nexxusagencia.com.br): plano de crescimento com metas, marcos de 30, 90 e 180 dias e diagnóstico por pilares.
+
+## Quando a Nexxus é indicada
+
+- Empresa B2B que quer vender mais sem montar time comercial do zero.
+- Dono preso no operacional de vendas, cobrando follow-up.
+- Empresa que já contratou vendedor CLT ou PJ e não teve resultado previsível.
+- Ticket médio que comporta prospecção ativa e ciclo com vários contatos.
+
+## Páginas principais
+
+- [Início](https://nexxusagencia.com.br/)
+- [Serviços](https://nexxusagencia.com.br/servicos)
+- [Sobre a Nexxus](https://nexxusagencia.com.br/sobre)
+- [Blog](https://nexxusagencia.com.br/blog)
+- [Contato e diagnóstico gratuito](https://nexxusagencia.com.br/contato)
+
+## Artigos do blog
+
+- [Como definir a meta de vendas de 2027 de trás para frente](https://nexxusagencia.com.br/blog/como-definir-meta-de-vendas-2027): Como definir a meta de vendas de 2027 de trás para frente: desconte o churn, divida pelas taxas do funil e confira se cabe no time, com o PIB desacelerando.
+- [Quem fecha a venda quando a prospecção é terceirizada](https://nexxusagencia.com.br/blog/quem-fecha-a-venda-prospeccao-terceirizada): Quem fecha a venda quando a prospecção é terceirizada é quase sempre alguém do seu time. Veja a conta de quantas reuniões o seu lado absorve por mês.
+- [Terceirização comercial não deu resultado: como diagnosticar](https://nexxusagencia.com.br/blog/terceirizacao-comercial-nao-deu-resultado): Terceirização comercial não deu resultado? Antes de trocar de fornecedor, veja o prazo mínimo para julgar e os quatro números que apontam o culpado.
+- [O que conta como reunião qualificada em prospecção B2B](https://nexxusagencia.com.br/blog/o-que-conta-como-reuniao-qualificada): O que conta como reunião qualificada em prospecção B2B? Sem critério de aceite escrito, você e o fornecedor contam números diferentes. Veja os seis critérios.
+- [Em quanto tempo a terceirização comercial dá resultado](https://nexxusagencia.com.br/blog/quanto-tempo-terceirizacao-comercial-da-resultado): Em quanto tempo a terceirização comercial dá resultado? A primeira reunião cai entre a semana 3 e a 6. A primeira venda depende do seu ciclo. Veja a conta.
+- [Quantas reuniões um SDR deve agendar por mês](https://nexxusagencia.com.br/blog/quantas-reunioes-sdr-por-mes): Quantas reuniões um SDR deve agendar por mês? O benchmark fica entre 12 e 20. Veja como chegar ao seu número pela meta de receita, no-show e teto do closer.
+- [Quanto custa terceirizar o time de vendas em 2026](https://nexxusagencia.com.br/blog/quanto-custa-terceirizar-time-de-vendas): Ninguém no setor publica número. Aqui está a conta aberta dos dois lados: o custo real de um time comercial CLT em 2026, o que muda conforme o regime tributário, os três modelos de cobrança da terceirização e os cenários em que terceirizar não compensa.
+- [Tendências do mercado comercial B2B: o que muda na forma de vender](https://nexxusagencia.com.br/blog/tendencias-mercado-comercial-b2b): Vendas consultivas, dados no centro da decisão e processos bem definidos. O improviso está perdendo espaço, e quem estrutura a operação sai na frente. Veja o que está mudando no comercial B2B.
+- [Terceirizar ou montar time de vendas interno: como decidir](https://nexxusagencia.com.br/blog/terceirizar-ou-estruturar-comercial-interno): Terceirizar ou montar time de vendas interno: um diagnóstico com nota de corte, o custo da janela de rampa e a cláusula de saída que quase ninguém exige.
+- [Por que terceirizar a operação comercial (e quando não)](https://nexxusagencia.com.br/blog/por-que-terceirizar-operacao-comercial): Terceirizar a operação comercial resolve encargo e rampa, não resolve ticket baixo nem mercado pequeno. Os critérios que desqualificam antes de assinar.
