@@ -16,10 +16,11 @@ import { post as p6 } from './quanto-tempo-terceirizacao-comercial-da-resultado'
 import { post as p7 } from './o-que-conta-como-reuniao-qualificada'
 import { post as p8 } from './terceirizacao-comercial-nao-deu-resultado'
 import { post as p9 } from './quem-fecha-a-venda-prospeccao-terceirizada'
+import { post as p10 } from './como-definir-meta-de-vendas-2027'
 
 export type { Post, PostBlock, PostFaq } from './types'
 
-const registered: Post[] = [p1, p2, p3, p4, p5, p6, p7, p8, p9]
+const registered: Post[] = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
 /** Todos os posts, ordenados do mais recente para o mais antigo */
 export const allPosts: Post[] = [...registered].sort(

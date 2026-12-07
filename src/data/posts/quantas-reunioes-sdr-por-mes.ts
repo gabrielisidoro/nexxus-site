@@ -92,6 +92,10 @@ export const post: Post = {
       text: 'A meta certa não sai de benchmark: sai da meta de receita, andando para trás pelo funil. São seis passos, e o exemplo abaixo usa uma operação B2B de ticket médio, com premissas explícitas para você trocar pelas suas.',
     },
     {
+      type: 'p',
+      text: 'Antes da meta de reuniões vem a meta anual, e a conta completa, com churn da base e rampa de contratação, está em [como definir a meta de vendas de 2027](/blog/como-definir-meta-de-vendas-2027).',
+    },
+    {
       type: 'table',
       headers: ['Passo', 'Conta', 'Resultado no exemplo'],
       rows: [
