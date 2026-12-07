@@ -12,6 +12,10 @@ Modos:
   purgar          limpa o cache inteiro da zona no Cloudflare.
   sitemap         reenvia o sitemap no Search Console.
   relatorio       estado de indexacao de cada URL do sitemap.
+  indexnow        avisa o IndexNow (Bing, Yandex e outros) de todas as URLs do
+                  sitemap. O ChatGPT busca em boa parte pelo indice do Bing, entao
+                  e assim que post novo chega rapido nas respostas de IA. Nao
+                  precisa de secret: a chave e publica, servida em /<chave>.txt.
 
 O relatorio nao traz consultas, impressoes nem cliques: o repositorio e publico,
 e log e Summary do Actions de repositorio publico ficam visiveis para qualquer
@@ -274,11 +278,36 @@ def relatorio(hoje=None):
     return 1 if falhas else 0
 
 
+INDEXNOW_CHAVE = 'f1eb8ff237c6606920f356ba1b1533ef'
+
+
+def indexnow():
+    """Envia as URLs do sitemap ao IndexNow, que repassa a Bing e parceiros."""
+    urls = _urls_do_sitemap()
+    corpo = {
+        'host': 'nexxusagencia.com.br',
+        'key': INDEXNOW_CHAVE,
+        'keyLocation': 'https://nexxusagencia.com.br/' + INDEXNOW_CHAVE + '.txt',
+        'urlList': urls,
+    }
+    resp = requests.post('https://api.indexnow.org/indexnow', json=corpo,
+                         timeout=TIMEOUT_HTTP)
+    # 200 e 202 sao sucesso; 202 quer dizer que a chave ainda vai ser validada.
+    if resp.status_code in (200, 202):
+        log(f'IndexNow: {len(urls)} URLs enviadas (HTTP {resp.status_code})')
+        resumo(f'- IndexNow: {len(urls)} URLs enviadas')
+        return 0
+    log(f'IndexNow recusou: HTTP {resp.status_code} {resp.text[:300]}')
+    resumo(f'- IndexNow: **falhou**, HTTP {resp.status_code}')
+    return 0
+
+
 MODOS = {
     'aguardar-pages': aguardar_pages,
     'purgar': purgar,
     'sitemap': sitemap,
     'relatorio': relatorio,
+    'indexnow': indexnow,
 }
 
 if __name__ == '__main__':

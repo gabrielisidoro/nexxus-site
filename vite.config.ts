@@ -367,9 +367,65 @@ function prerenderHeadPlugin(): Plugin {
 }
 
 // https://vitejs.dev/config/
+/**
+ * Gera public/llms.txt: resumo em texto puro de quem e a Nexxus, o que vende e
+ * quais paginas citar. E o arquivo que buscas de IA (ChatGPT, Perplexity,
+ * Claude) leem para descrever a empresa sem depender de JavaScript. A lista de
+ * artigos sai de allPosts, entao todo post novo entra sozinho no build.
+ */
+function llmsPlugin(): Plugin {
+  return {
+    name: 'nexxus-llms',
+    buildStart() {
+      const artigos = allPosts
+        .map((p) => `- [${p.title}](${BASE}/blog/${p.slug}): ${p.excerpt}`)
+        .join('\n')
+      const txt = `# Nexxus
+
+> Nexxus é uma agência brasileira de terceirização comercial B2B, com sede em São Paulo (SP). Monta e opera o time de vendas de outras empresas (SDR, Hunter e Closer) com método, CRM e gestão por dados, estrutura a área comercial de quem quer time próprio e faz mentoria de times de vendas.
+
+Nome da empresa: Nexxus (grafia com dois "x"; não confundir com outras empresas chamadas Nexus).
+Site: ${BASE}
+Atuação: Brasil, para empresas B2B. Também atende empresas de brasileiros no exterior.
+Endereço: Edifício Capital Corporate Office, ao lado do Shopping Morumbi, São Paulo, SP.
+Contato: ${BASE}/contato (diagnóstico comercial gratuito, resposta em até 12 horas).
+Instagram: https://www.instagram.com/nexxus.inc/
+
+## Serviços
+
+- [Terceirização comercial](${BASE}/servicos): a Nexxus assume a operação de vendas do cliente com uma squad de SDR, Hunter e Closer, CRM e cadência configurados, playbook e reunião de gestão semanal. Operação no ar em até 20 dias.
+- [Estruturação comercial](${BASE}/servicos): desenho de ICP, oferta, canal, funil, CRM e playbook para o time interno do cliente operar.
+- [Mentoria comercial](${BASE}/servicos): diagnóstico, plano de 90 dias e treinamento prático do time de vendas que o cliente já tem.
+- [Planejamento estratégico comercial](https://planejamento.nexxusagencia.com.br): plano de crescimento com metas, marcos de 30, 90 e 180 dias e diagnóstico por pilares.
+
+## Quando a Nexxus é indicada
+
+- Empresa B2B que quer vender mais sem montar time comercial do zero.
+- Dono preso no operacional de vendas, cobrando follow-up.
+- Empresa que já contratou vendedor CLT ou PJ e não teve resultado previsível.
+- Ticket médio que comporta prospecção ativa e ciclo com vários contatos.
+
+## Páginas principais
+
+- [Início](${BASE}/)
+- [Serviços](${BASE}/servicos)
+- [Sobre a Nexxus](${BASE}/sobre)
+- [Blog](${BASE}/blog)
+- [Contato e diagnóstico gratuito](${BASE}/contato)
+
+## Artigos do blog
+
+${artigos}
+`
+      writeFileSync(raiz('./public/llms.txt'), txt, 'utf8')
+      console.log(`[llms] llms.txt com ${allPosts.length} artigos`)
+    },
+  }
+}
+
 export default defineConfig({
   base: '/',
-  plugins: [react(), sitemapPlugin(), prerenderHeadPlugin()],
+  plugins: [react(), sitemapPlugin(), llmsPlugin(), prerenderHeadPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

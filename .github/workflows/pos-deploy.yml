@@ -70,6 +70,10 @@ jobs:
         if: ${{ !cancelled() && steps.pages.outcome == 'success' }}
         run: python scripts/pos-deploy.py sitemap
 
+      - name: Avisar o IndexNow (Bing e buscas de IA)
+        if: ${{ !cancelled() && steps.pages.outcome == 'success' }}
+        run: python scripts/pos-deploy.py indexnow
+
       - name: Relatorio de indexacao
         if: ${{ !cancelled() }}
         run: python scripts/pos-deploy.py relatorio

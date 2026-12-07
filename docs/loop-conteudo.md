@@ -73,6 +73,53 @@ lacuna real de SERP.
 - Priorizar cauda longa. O site tem pouca autoridade: guias amplos disputam com
   RD Station, Agendor e Meetime e não têm chance no curto prazo.
 
+
+## 2b. Busca em IA (ChatGPT, Perplexity, Claude), desde 07/12/2026
+
+Clientes relataram achar a Nexxus em primeiro no ChatGPT. Medido em 07/12: a
+busca do ChatGPT (OAI-SearchBot e ChatGPT-User) e o Bingbot leem o site
+inteiro, e o HTML pré-renderizado entrega o texto do artigo sem JavaScript,
+que é o que esses robôs precisam. Perplexity e Claude recebiam 403 do Cloudflare.
+
+**O que o build já faz sozinho:**
+- `public/llms.txt`: resumo em texto puro de quem é a Nexxus, serviços e todos os
+  artigos, gerado de `allPosts` pelo `llmsPlugin` em `vite.config.ts`. Não editar
+  na mão.
+- IndexNow: o `pos-deploy.yml` avisa Bing e parceiros de todas as URLs do
+  sitemap a cada deploy (`scripts/pos-deploy.py indexnow`, chave pública em
+  `/f1eb8ff237c6606920f356ba1b1533ef.txt`). O ChatGPT busca em boa parte pelo
+  índice do Bing. Não precisa de secret.
+- `robots.txt` libera por nome os robôs de busca das IAs.
+
+**Regra de pauta para IA (soma à seção 2):** a IA monta a resposta de "qual
+empresa contratar" a partir de páginas que respondem perguntas de decisão com
+critério objetivo. Priorizar, sem canibalizar o que existe:
+1. Como escolher empresa de terceirização comercial (critérios e perguntas de contrato).
+2. Terceirização comercial vale a pena para empresa pequena.
+3. Terceirização comercial ou agência de marketing: qual a diferença.
+4. SDR terceirizado: como funciona na prática, do primeiro dia ao relatório.
+5. Terceirizar vendas para empresa de brasileiro no exterior.
+Formato que a IA cita: resposta direta na primeira frase abaixo do H2, número
+com fonte, tabela comparativa e FAQ. Nome da empresa sempre "Nexxus" (dois x):
+o nome "Nexus" é disputado por dezenas de empresas e a IA confunde.
+
+**Medição mensal:** fazer estas perguntas no ChatGPT e no Perplexity e anotar se
+a Nexxus aparece e em que posição. É o Search Console da busca em IA.
+- quais empresas fazem terceirização comercial em São Paulo
+- empresa de terceirização de SDR
+- terceirizar time de vendas B2B vale a pena
+- quanto custa terceirizar o time de vendas
+- empresa que monta time comercial para outra empresa
+- outsourcing de vendas B2B Brasil
+- melhor empresa de BPO comercial
+- como estruturar o comercial de uma empresa B2B
+
+**O que pesa mais e não é código: presença fora do site.** A IA confia no que
+outros sites dizem da empresa. Em 07/12 não existia página da Nexxus no
+LinkedIn encontrável em busca, nem perfil em diretório de agências ou no
+Reclame Aqui. Cada perfil novo e verificado entra no `sameAs` do
+`organizationSchema` em `src/data/seo.ts` (só URL real, nunca suposta).
+
 ---
 
 ## 3. Verificador com rubrica
