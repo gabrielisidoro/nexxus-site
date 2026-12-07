@@ -47,32 +47,36 @@ issue ou commit.
    direita, seção API: copie o **Zone ID**.
 6. Crie os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ZONE_ID`.
 
-### Google Search Console (15 minutos)
+### Google Search Console (configurado em 07/12/2026, sem chave)
 
-1. [console.cloud.google.com](https://console.cloud.google.com): crie um projeto,
-   por exemplo `nexxus-site`.
-2. **APIs e serviços > Biblioteca > Google Search Console API > Ativar.**
-3. **IAM e administrador > Contas de serviço > Criar conta de serviço.** Nome
-   `pos-deploy`. Não precisa de papel nenhum no projeto.
-4. Abra a conta criada > **Chaves > Adicionar chave > Criar nova chave > JSON.**
-   O arquivo baixa sozinho.
-5. Search Console > propriedade `nexxusagencia.com.br` > **Configurações >
-   Usuários e permissões > Adicionar usuário**: o e-mail da conta de serviço
-   (termina em `iam.gserviceaccount.com`), permissão **Completa**. É o menor
-   privilégio que a API de sitemap aceita pela documentação dela. Se o sitemap
-   falhar com HTTP 403 mesmo assim, promova a conta a proprietário delegado:
-   três pontos ao lado do seu próprio usuário > **Gerenciar proprietários da
-   propriedade > Adicionar proprietário**. A ajuda do Google exige proprietário
-   para a tela de Sitemaps, e os relatos sobre a API divergem.
-6. Crie o secret `GSC_SERVICE_ACCOUNT_JSON` colando o conteúdo inteiro do
-   arquivo JSON. Depois apague o arquivo do seu computador.
+Não existe chave JSON. O workflow usa **Workload Identity Federation**: a etapa
+`google-github-actions/auth` troca o token OIDC do GitHub por uma credencial do
+Google que vale poucos minutos. O que existe no Google Cloud:
 
-**Se o passo 4 der "a criação de chaves de conta de serviço está desativada":**
-é a política padrão de organizações Google Workspace criadas desde 2024. Quem é
-administrador do Workspace desliga só para esse projeto em **IAM e
-administrador > Políticas da organização > "Disable service account key
-creation" (iam.disableServiceAccountKeyCreation) > Gerenciar política >
-Substituir a política do pai > Desativada**, só no projeto `nexxus-site`.
+- Projeto `nexxus-site` (número 994268252316), na organização nexxusagencia.com.br.
+- APIs ativadas: Google Search Console API e IAM Service Account Credentials API.
+- Conta de serviço `pos-deploy@nexxus-site.iam.gserviceaccount.com`, sem papel
+  nenhum no projeto. No Search Console, propriedade `nexxusagencia.com.br`, ela é
+  usuária com permissão **Completa**.
+- Pool de identidades `github` com provedor OIDC `nexxus-site` (emissor
+  `https://token.actions.githubusercontent.com`). Condição do provedor:
+  `assertion.repository == 'gabrielisidoro/nexxus-site' && assertion.ref == 'refs/heads/main'`.
+  Token de fork, de outro repositório ou de outra branch é recusado pelo Google.
+- O principal `attribute.repository/gabrielisidoro/nexxus-site` do pool tem
+  `Workload Identity User` na conta de serviço.
+
+Nada disso fica em secret: o provedor e o e-mail da conta estão escritos no
+próprio `pos-deploy.yml`, e não dão acesso a nada sem o token OIDC do GitHub.
+
+**Se o sitemap falhar com HTTP 403:** promova a conta de serviço a
+proprietária delegada no Search Console (três pontos ao lado do seu usuário >
+**Gerenciar proprietários da propriedade > Adicionar proprietário**). A ajuda do
+Google exige proprietário para a tela de Sitemaps, e os relatos sobre a API
+divergem.
+
+O secret `GSC_SERVICE_ACCOUNT_JSON` ainda é aceito pelo script como
+alternativa, mas não deve ser criado: chave de conta de serviço é justamente o
+que esse arranjo evita.
 
 ### Testar
 

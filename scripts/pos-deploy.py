@@ -176,17 +176,34 @@ def purgar():
 # -------------------------------------------------------------- Search Console
 
 
-def _token_gsc():
-    """Access token do Search Console, ou None se o secret nao existe."""
-    bruto = os.environ.get('GSC_SERVICE_ACCOUNT_JSON', '').strip()
-    if not bruto:
-        return None
-    from google.auth.transport.requests import Request
-    from google.oauth2 import service_account
+SEM_CREDENCIAL_GSC = ('sem credencial do Google (a etapa "Autenticar no Google" falhou '
+                      'ou nao rodou; ver docs/pos-deploy.md)')
 
-    credenciais = service_account.Credentials.from_service_account_info(
-        json.loads(bruto), scopes=[ESCOPO_GSC]
-    )
+
+def _token_gsc():
+    """Access token do Search Console, ou None se nao ha credencial.
+
+    O caminho normal e o Workload Identity Federation: a etapa
+    google-github-actions/auth do workflow troca o token OIDC do GitHub por uma
+    credencial de curta duracao e exporta GOOGLE_APPLICATION_CREDENTIALS.
+    O secret GSC_SERVICE_ACCOUNT_JSON (chave de conta de servico) continua
+    aceito como alternativa, mas nao e mais necessario.
+    """
+    from google.auth.transport.requests import Request
+
+    bruto = os.environ.get('GSC_SERVICE_ACCOUNT_JSON', '').strip()
+    if bruto:
+        from google.oauth2 import service_account
+
+        credenciais = service_account.Credentials.from_service_account_info(
+            json.loads(bruto), scopes=[ESCOPO_GSC]
+        )
+    elif os.environ.get('GOOGLE_APPLICATION_CREDENTIALS', '').strip():
+        import google.auth
+
+        credenciais, _ = google.auth.default(scopes=[ESCOPO_GSC])
+    else:
+        return None
     credenciais.refresh(Request())
     return credenciais.token
 
@@ -206,7 +223,7 @@ def _explicar_403(resp):
 def sitemap():
     token = _token_gsc()
     if not token:
-        resumo('- Sitemap: **pulado**, falta o secret `GSC_SERVICE_ACCOUNT_JSON`.')
+        resumo('- Sitemap: **pulado**, ' + SEM_CREDENCIAL_GSC + '.')
         return 0
     url = WEBMASTERS + '/sitemaps/' + quote(SITEMAP, safe='')
     resp = requests.put(url, headers=_cabecalho(token), timeout=TIMEOUT_HTTP)
@@ -246,7 +263,7 @@ def _celula(valor):
 def relatorio(hoje=None):
     token = _token_gsc()
     if not token:
-        resumo('- Relatorio de indexacao: **pulado**, falta o secret `GSC_SERVICE_ACCOUNT_JSON`.')
+        resumo('- Relatorio de indexacao: **pulado**, ' + SEM_CREDENCIAL_GSC + '.')
         return 0
     hoje = hoje or datetime.date.today()
     falhas = 0

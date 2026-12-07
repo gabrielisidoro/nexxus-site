@@ -19,6 +19,9 @@ on:
 permissions:
   actions: read
   contents: read
+  # Token OIDC do GitHub, trocado por credencial de curta duracao do Google
+  # (Workload Identity Federation). Nao existe chave JSON guardada em lugar nenhum.
+  id-token: write
 
 jobs:
   pos-deploy:
@@ -54,6 +57,18 @@ jobs:
 
       - name: Install dependencies
         run: pip install 'requests>=2.31,<3' 'google-auth>=2.29,<3'
+
+      # Search Console sem chave: o provedor so aceita token do repositorio
+      # gabrielisidoro/nexxus-site na branch main (condicao no Google Cloud,
+      # projeto nexxus-site, pool "github"). Se falhar, sitemap e relatorio
+      # avisam e pulam; purga e IndexNow seguem normais.
+      - name: Autenticar no Google (Search Console)
+        id: gcp
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/994268252316/locations/global/workloadIdentityPools/github/providers/nexxus-site
+          service_account: pos-deploy@nexxus-site.iam.gserviceaccount.com
 
       # Purgar antes de o Pages publicar faz o Cloudflare recachear a versao
       # velha por mais uma hora. Por isso purga e sitemap dependem desta etapa.
