@@ -866,6 +866,15 @@ Registradas porque já custaram tempo:
   tem menos que os 3 a 5 dias que a secao 4 manda esperar, a acao e **esperar e
   reinspecionar**, nao reescrever. A prescricao de reescrita vale para a URL que
   segue em "Rastreada" depois de a janela fechar.
+  **E a confirmacao veio dentro do mesmo ciclo, em menos de duas horas.** O run
+  66, que o push deste ciclo disparou as 10:17 UTC de 08/12, traz a mesma URL em
+  **"Enviada e indexada"**, com `Ultimo rastreio` identico ao da leitura anterior
+  (07/12 as 18:22:07), ou seja o Google decidiu indexar entre as duas leituras
+  sem rastrear de novo. O relatorio fechou em **15 de 15 URLs com veredito
+  PASS**. Aplicar a prescricao de "Rastreada" ao pe da letra teria reescrito, e
+  mexido no `updated` de, um post que o Google estava indexando naquele instante.
+  Esta armadilha nasceu de um raciocinio e foi confirmada por medicao no mesmo
+  dia: **"Rastreada" com rastreio recente e estado de transito, nao de veredito.**
 ---
 
 ## 7. Estado atual (08/12/2026)
@@ -882,26 +891,33 @@ Registradas porque já custaram tempo:
   `https://nexxusagencia.com.br/sitemap.xml` **reenviado** ao Search Console" e
   "IndexNow: 15 URLs enviadas". A etapa "Relatorio de indexacao" rodou 96
   segundos, de 18:22:32 a 18:24:08, com uma linha por URL: nada da assinatura do
-  pulo, que é as quatro etapas terminando no mesmo segundo. **Os itens a) e b)
-  da checklist do dono saem em definitivo**, e o item 3 da lista de impacto, o
-  secret do Search Console, **está resolvido de outro jeito e sai da lista**.
-  Não pedir mais esse secret em ciclo nenhum.
+  pulo, que é as quatro etapas terminando no mesmo segundo. **E o run 66, que o
+  push deste ciclo disparou às 10:17 UTC de 08/12, repetiu as três linhas e
+  rodou o relatório por 95 segundos**, então a leitura não é de um run só.
+  **Os itens a) e b) da checklist do dono saem em definitivo**, e o item 3 da
+  lista de impacto, o secret do Search Console, **está resolvido de outro jeito e
+  sai da lista**. Não pedir mais esse secret em ciclo nenhum.
 
-- **Resultado da medição: 14 de 15 URLs com veredito PASS.** Indexadas e com
-  canonical própria: a home, `/servicos`, `/blog`, `/contato`, `/sobre` e oito
-  dos nove posts, incluindo `como-definir-meta-de-vendas-2027`, publicado em
-  07/12 e já indexado com rastreio em 07/12 às 14:55. A única fora é
-  `/blog/quanto-tempo-terceirizacao-comercial-da-resultado`, em "Rastreada, mas
-  não indexada no momento", com último rastreio em 07/12 às 18:22.
+- **Resultado da medição: o site inteiro está indexado, 15 de 15 URLs com
+  veredito PASS.** A leitura da manhã, do run 65, dava 14 de 15, com
+  `/blog/quanto-tempo-terceirizacao-comercial-da-resultado` em "Rastreada, mas
+  não indexada no momento". **A leitura do run 66, que o push deste ciclo
+  disparou às 10:17, fechou em 15 de 15**, com essa URL em "Enviada e indexada" e
+  o mesmo `Ultimo rastreio` de 07/12 às 18:22:07, ou seja o Google decidiu
+  indexar entre as duas leituras sem rastrear de novo. Indexadas e com canonical
+  própria: a home, `/servicos`, `/blog`, `/contato`, `/sobre` e os nove posts,
+  `como-definir-meta-de-vendas-2027` incluído.
 
-- **E essa única URL não vira pauta de reescrita, pelo motivo registrado na
-  seção 6.** Em 07/12 ela estava em "Detectada, mas não indexada" e a indexação
-  foi pedida à mão; um dia depois o Google rastreou. Os dois fatos são o mesmo
-  fato, o pedido funcionou. O post tem 3.120 palavras, 23.730 bytes de HTML cru,
-  6 fontes externas e 13 links internos: não é fraco por nenhuma medida que o
-  loop saiba medir, e reescrevê-lo um dia depois do rastreio reiniciaria a
-  avaliação. **A ação é esperar e reinspecionar**, que é o que a seção 4 manda
-  para a janela de 3 a 5 dias.
+- **E a decisão de não reescrever aquela URL foi confirmada por medição no mesmo
+  dia, não por raciocínio.** Em 07/12 ela estava em "Detectada, mas não
+  indexada" e a indexação foi pedida à mão; em 08/12 pela manhã estava
+  "Rastreada". A seção 3b prescreve reescrita para "Rastreada", e o loop não
+  aplicou, porque o rastreio tinha um dia e o post tem 3.120 palavras, 23.730
+  bytes de HTML cru, 6 fontes externas e 13 links internos, ou seja não é fraco
+  por nenhuma medida que o loop saiba medir. Duas horas depois a URL entrou no
+  índice sozinha. **Reescrever teria mexido no `updated` de um post que o Google
+  estava indexando naquele instante.** Registrado na seção 6: "Rastreada" com
+  rastreio recente é estado de trânsito, não veredito.
 
 - **A sonda `site:` e a sonda de título exato não foram rodadas, de propósito, e
   esse capítulo fecha.** A seção 4b diz que, quando a etapa "Relatorio de
