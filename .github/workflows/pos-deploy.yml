@@ -11,8 +11,12 @@ on:
     workflows: ['Deploy to GitHub Pages']
     types: [completed]
   schedule:
-    # 06:17 de Brasilia, terca e quinta: o relatorio fica pronto antes do loop
-    # das 07:00, que le o estado de indexacao daqui.
+    # 06:17 de Brasilia, terca e quinta. NAO conte com este horario: medido de
+    # 27/10 a 08/12, o agendador entrega de 4h55 a 21h41 depois do slot, e nas
+    # duas ultimas leituras entregou as 06:58 UTC do DIA SEGUINTE. Ou seja a
+    # execucao agendada serve o ciclo seguinte, nunca o proprio. Quem precisa do
+    # estado de indexacao do dia le o run que o `workflow_run` dispara depois do
+    # deploy, nao este. Detalhes na secao 6 de docs/loop-conteudo.md.
     - cron: '17 9 * * 2,4'
   workflow_dispatch:
 
