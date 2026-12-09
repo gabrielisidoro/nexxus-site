@@ -783,6 +783,29 @@ Registradas porque já custaram tempo:
   se algo mudar na natureza do canal, por exemplo se a rotina passar a rodar
   acompanhada. Isso nao e conclusao sobre a vontade do Gabriel, que segue sem ter
   sido perguntado por este caminho.
+  **E foi exatamente isso que mudou: a recusa nao era deterministica, era
+  consequencia de ninguem estar presente, e o remedio que o ciclo 13 nomeou
+  funciona (achado de 09/12/2026).** A sessao do ciclo 12, de 05/11, foi
+  suspensa no meio do turno e **retomada em 09/12 com alguem dentro dela**. A
+  chamada de `update_environment` feita nessa retomada **nao foi recusada**:
+  devolveu `updated: true` com os onze hosts em `allowed_hosts_after`, e
+  `get_environment` em seguida mostra o `Default` com os onze em
+  `network.allowed_hosts`, ou seja a liberacao entrou no ambiente armazenado,
+  que e o que toda sessao futura usa. Conferido por `curl` com controle, a
+  leitura mais importante que esta armadilha ja teve: `www.google.com` 200,
+  `www.agendor.com.br` 200, `www.meetime.com.br` 200, `rdstation` e `sebrae`
+  301, e `blog.hubspot.com`, que **nao** esta na lista, segue em `000`. A lista
+  esta valendo exatamente nos dominios aprovados. `www.ibge.gov.br` responde
+  403, que e o proprio IBGE recusando o user agent do `curl` e nao bloqueio de
+  rede: trocar o user agent ou usar outra fonte resolve, e isso nao e problema
+  de egresso. **Correcao do registro:** o que os ciclos 13 e 14 mediram nao foi
+  um canal que recusa sempre, foi um canal que exige presenca humana no instante
+  do prompt, e as duas leituras "identicas" deles eram as duas sem ninguem
+  presente. A conclusao de tirar a chamada das etapas fixas **continua certa
+  para execucao agendada e desacompanhada**, e nao deve ser revertida: o que
+  muda e que o caminho "sessao acompanhada responde o pedido" deixou de ser
+  hipotese e passou a ser o jeito como a liberacao de fato aconteceu, depois de
+  vinte e um ciclos pedindo em prosa.
 - **A busca por alavancas dentro do loop esta encerrada, e o resto da lista de
   impacto e externo por natureza (achado de 10/11/2026).** A secao 7 do ciclo 12
   mandou perguntar que outras linhas da lista de impacto estavam escritas como
@@ -877,7 +900,37 @@ Registradas porque já custaram tempo:
   dia: **"Rastreada" com rastreio recente e estado de transito, nao de veredito.**
 ---
 
-## 7. Estado atual (08/12/2026)
+## 7. Estado atual (08/12/2026, com atualização de 09/12/2026)
+
+> **Atualização de 09/12/2026, e é a que muda o ciclo seguinte: o egresso de
+> rede foi liberado.** Esta entrada foi escrita em 08/12 com os onze hosts em
+> `000` e o teto da rubrica em 68, e essa leitura **não vale mais**. A sessão do
+> ciclo 12, de 05/11, estava suspensa no meio do turno e foi retomada em 09/12
+> com alguém dentro dela; a chamada de `update_environment` feita nessa retomada
+> foi aceita, e `get_environment` mostra o ambiente `Default` com os onze
+> domínios em `network.allowed_hosts`. Como é o ambiente armazenado, **toda
+> execução futura começa com o egresso aberto.** Conferido por `curl` com
+> controle: `www.google.com` 200, `www.agendor.com.br` 200,
+> `www.meetime.com.br` 200, `rdstation` e `sebrae` 301, e `blog.hubspot.com`,
+> que não está na lista, segue em `000`. `www.ibge.gov.br` dá 403 por recusa de
+> user agent do próprio IBGE, não por bloqueio de rede.
+>
+> **Consequência para o ciclo 22, e é o único ponto que importa:** a aritmética
+> que reprovou vinte e um ciclos acabou. O critério de 20 pontos (densidade
+> factual com fonte) e o de 12 (superação verificada da SERP) **podem ser
+> medidos**, porque dá para abrir fonte e abrir os 3 primeiros orgânicos. O teto
+> de 68 contra corte de 85 não é mais a situação. O ciclo 22 **não deve** refazer
+> a medição de egresso e concluir bloqueio: deve conferir o estado em
+> `get_environment`, achar os onze hosts e **ir escrever o artigo**, com os cinco
+> passes valendo normalmente. O item 1 da lista de impacto abaixo está resolvido
+> e sai da lista; sobra o item 2, o conector `searchconsole` do Windsor.ai, que
+> nunca foi sobre publicar e sim sobre medir posição, e o pedido de fotos.
+> Nenhum artigo foi escrito nesta retomada, de propósito: o contexto desta sessão
+> é de 05/11 e começar um ciclo de conteúdo sobre medição de um mês atrás
+> produziria exatamente a meia reescrita que a seção 6 manda evitar. Nada foi
+> publicado e nada foi meio publicado.
+
+
 
 - **O ciclo 21 é o primeiro em vinte e um com medição de indexação com valor
   probatório, e ela veio do próprio loop, não de nota local.** A seção 4b passou
