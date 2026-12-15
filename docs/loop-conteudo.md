@@ -898,9 +898,181 @@ Registradas porque já custaram tempo:
   mexido no `updated` de, um post que o Google estava indexando naquele instante.
   Esta armadilha nasceu de um raciocinio e foi confirmada por medicao no mesmo
   dia: **"Rastreada" com rastreio recente e estado de transito, nao de veredito.**
+- **O SERP do Google e ilegivel de dentro do container, mesmo com `www.google.com`
+  liberado (achado de 15/12/2026).** O host esta na lista desde 09/12 e responde
+  `200`, entao parecia que o passe 2 finalmente poderia ler a SERP real em pt-BR
+  em vez de depender do `WebSearch`, que e indice americano. Nao pode, por dois
+  motivos independentes e nenhum deles e rede. Por `curl`, `/search` devolve 96 KB
+  de pagina sem resultado nenhum: e o shell de JavaScript, com `<noscript>`
+  mandando para `/httpservice/retry/enablejs`, e zero `href` de resultado. Por
+  Chromium, que executa o JavaScript, a navegacao termina em
+  `https://www.google.com/sorry/index`, com o texto "Nossos sistemas detectaram
+  trafego incomum na sua rede de computadores": o IP do container e de datacenter
+  e cai no captcha. Os dois caminhos foram testados na mesma execucao. **Nao
+  gastar ciclo tentando ler SERP daqui**, nem concluir que liberar mais host
+  resolve: o que falta nao e permissao de rede, e um IP residencial e um captcha
+  resolvido. A ordem de posicao continua vindo so do Search Console, como a
+  armadilha de 01/10 ja dizia, e a identificacao de *quem* ranqueia continua
+  saindo do `WebSearch`, que serve para achar as URLs e nao para ler o conteudo
+  delas.
+- **A lista de hosts decide a pauta, e isso apareceu pela primeira vez neste
+  ciclo (achado de 15/12/2026).** O criterio de 12 pontos manda abrir os tres
+  primeiros organicos do termo. Para o termo escolhido, os que ranqueiam sao
+  `wesow.com.br`, `nextleads.com.br`, `contactsdr.com.br` e `www.b2bstack.com.br`,
+  e os quatro respondem `000` com `connect_rejected` do proxy. Sobraram as duas
+  paginas do `www.agendor.com.br`, que foram abertas e lidas de verdade. Ou seja o
+  criterio foi cumprido contra **um** concorrente real, nao tres, e o ciclo
+  registrou isso em vez de apresentar resumo de busca como leitura. A
+  consequencia para quem vier depois: ou a lista de hosts cresce, ou a escolha de
+  pauta passa a ser enviesada para termos em que Agendor e Meetime ranqueiam, que
+  e o oposto de escolher pauta por lacuna de SERP. `www.rdstation.com`, pedido no
+  ciclo anterior, **continua fora** e segue devolvendo `403`.
+- **As etapas de purga e sitemap do `pos-deploy.yml` pulam na execucao agendada
+  por motivo estrutural, nao por oscilacao (correcao de 15/12/2026).** A
+  armadilha de 06/10 a 15/10 registrou que a cor das etapas varia sozinha entre
+  execucoes com a mesma configuracao, e mandou ler so o texto do log. Ler o texto
+  do log continua certo. O que mudou e que agora existe causa visivel no proprio
+  arquivo: a etapa "Esperar o GitHub Pages publicar" tem
+  `if: github.event_name != 'schedule'`, e as tres etapas seguintes dependem de
+  `steps.pages.outcome == 'success'`. Logo, **toda execucao agendada pula purga,
+  sitemap e IndexNow por desenho**, e so a execucao nascida do `workflow_run`
+  faz esse trabalho. Conferido nos dois runs deste ciclo: no run 72 (agendado) as
+  tres aparecem skipped, e no run 71 (`workflow_run`) o log diz "Cloudflare:
+  cache da zona purgado", "Sitemap ... reenviado ao Search Console" e "IndexNow:
+  15 URLs enviadas". Nao ler skipped em execucao agendada como secret faltando.
+- **O deslocamento fixo de 21h41 nao se confirmou na terceira leitura (achado de
+  15/12/2026).** A armadilha de 08/12 mediu os runs 54 e 57 a tres segundos um do
+  outro, 21h41m21s e 21h41m18s depois do slot, concluiu "deslocamento fixo, nao
+  oscilacao" e pediu expressamente que um ciclo futuro conferisse a terceira
+  leitura antes de tratar isso como permanente. Conferida: o run 72 tem
+  `event: schedule` e disparou em **sexta, 11/12 as 02:40:45 UTC**. Mapeado ao
+  slot imediatamente anterior, quinta 10/12 as 09:17 UTC, o atraso e de
+  **17h23m45s**, e nao 21h41. Tres leituras seguidas dao 21h41, 21h41 e 17h24:
+  **a hipotese de deslocamento fixo cai** e volta a leitura de oscilacao larga,
+  agora com amplitude medida de 4h55 a 21h41. A consequencia operacional nao muda
+  e e a mesma desde 27/10: a execucao agendada nao serve o proprio ciclo, e quem
+  precisa do estado do dia le o run que o `workflow_run` dispara depois do push.
+  O comentario dentro do `pos-deploy.yml` que declara "nas duas ultimas leituras
+  entregou as 06:58 UTC do DIA SEGUINTE" ficou desatualizado por esta leitura.
+
 ---
 
-## 7. Estado atual (10/12/2026)
+## 7. Estado atual (15/12/2026)
+
+- **Segundo ciclo seguido que entrega artigo, e o primeiro com pauta nova desde
+  que o egresso abriu.** O ciclo 22 fez manutencao (reescrita de
+  `tendencias-mercado-comercial-b2b`); este escreveu tema novo, porque o passe 3
+  nao achou nada a resgatar. Nota do verificador **93,8 contra corte de 85**.
+
+- **Passe 3: 15 de 15 URLs em "Enviada e indexada", e por isso a pauta foi tema
+  novo.** Lido pelo texto do log do run 72, de 11/12, uma linha por URL, todas com
+  veredito PASS e canonical propria. Nenhum post ficou de fora do indice, entao
+  nao havia link interno a adicionar, e a secao 6 proibe adicionar link para mover
+  indexacao. O passo 3 do passe 3, a faixa de 8 a 30, segue **sem instrumento pelo
+  decimo quarto ciclo**: `get_connectors` do Windsor.ai devolve `facebook` com
+  tres contas e as duas de Instagram em `inactive_accounts`, e **nenhuma conta de
+  `searchconsole`**. A escolha entre manutencao e tema novo continua saindo de
+  leitura qualitativa do acervo.
+
+- **A pauta saiu da lista da secao 2b, item 1, e nao canibaliza nada.** Nenhum dos
+  dez posts cobria como escolher o fornecedor nem o que precisa estar no contrato.
+  O mais proximo, `terceirizacao-comercial-nao-deu-resultado`, trata do pos-morte
+  de um contrato que falhou, intencao diferente. O novo post linka para ele em vez
+  de repetir.
+
+- **A lacuna de SERP e verificavel e foi medida abrindo a pagina, nao resumindo
+  busca.** O artigo do Agendor sobre outsourcing em vendas recomenda "estabelecer
+  contratos detalhados que definem expectativas, padroes de desempenho, mecanismos
+  de resolucao de problemas e clausulas de seguranca de dados" e termina ai: nomeia
+  as tres coisas que o leitor precisa saber redigir e nao entrega nenhuma. Nenhum
+  dos concorrentes lidos publica clausula, pergunta de negociacao com a resposta
+  que desqualifica, nem de quem fica a base no fim do contrato. **Mas so um
+  concorrente real pode ser aberto**, pelo motivo da armadilha nova sobre lista de
+  hosts, e por isso o criterio de 12 pontos levou 75 e nao 100.
+
+- **O achado proprio do artigo e original e verificavel: a Meetime publica dois
+  benchmarks diferentes para a mesma taxa.** Em
+  `meetime.com.br/blog/prospeccao/metas-para-sdrs/` ela afirma que o "benchmark de
+  excelencia desta taxa e de ficar abaixo de 15%" para no-show; em
+  `meetime.com.br/blog/vendas/data-driven/`, publicado em novembro de 2018 e
+  atualizado em junho de 2023, registra "benchmark de no-show: ate 20%". As duas
+  frases foram lidas no HTML das proprias paginas, nao em resumo de busca. E o
+  argumento de por que um contrato que promete "dentro do benchmark" nao promete
+  numero nenhum: entre 14% e 19% ha uma reuniao de diferenca a cada vinte.
+
+- **Nenhum numero proprio da Nexxus foi publicado.** Auditadas uma a uma todas as
+  frases com algarismo: as unicas afirmacoes numericas de mercado sao os dois
+  benchmarks da Meetime e os quatro modelos do Agendor, todas com fonte nomeada e
+  link, e a fonte de 2018 declara a idade na propria frase. O resto sao exemplos
+  declarados como ilustrativos. A assimetria registrada em 29/09, de a home e
+  `/servicos` publicarem numero que o loop esta proibido de usar, **segue aberta e
+  segue decisao do dono**.
+
+- **Escalar 3 foi contornado por escopo, nao acionado.** O tema encosta em
+  legislacao trabalhista, e a secao 5 nomeia pejotizacao e lei trabalhista
+  aplicada a caso concreto como condicao de escalar. O artigo foi mantido em
+  terreno comercial: clausulas de escopo, criterio de aceite, propriedade da base,
+  relatorio, exclusividade e saida. Nao ha analise de lei, de responsabilidade
+  subsidiaria nem de pejotizacao, e a verificacao de CNPJ e certidoes esta
+  remetida a contador ou advogado em uma frase, sem interpretar nada.
+
+- **Passe 4 rodou com screenshot real e a tabela foi medida, nao olhada por cima.**
+  Card em `/blog` e na home, topo do artigo e as duas tabelas, em 1440 e em 390.
+  Sem capa cortada, sem texto gravado na capa do card, sem chip duplicado, sem
+  texto estourando container, sem faixa branca. `document.scrollWidth` igual a
+  `clientWidth` nos dois viewports em `/blog` e no post. As duas tabelas tem 544px
+  dentro de um wrapper de 390 no mobile e rolam **dentro do proprio bloco**,
+  medido por `wrapper.scrollWidth > wrapper.clientWidth` com a pagina sem rolagem
+  horizontal. A faixa azul de 7px no topo da capa e o `.edge` do template, como ja
+  registrado, nao e defeito. Ferramenta nova commitada para isso:
+  `carrossel/medir-tabelas.mjs`.
+
+- **Observacao visual honesta:** o card novo (sala de reuniao do tijolo) cai na
+  mesma linha da grade que `quem-fecha-a-venda` (a mesma sala, outro angulo), com
+  `meta-vendas-2027` entre os dois. O cuidado registrado em `fotos.json` pedia que
+  nao fossem imediatamente seguidos, e nao sao. Olhadas lado a lado nos
+  screenshots, as duas leem como fotos distintas, uma clara com parede de tijolo e
+  TV, outra escura com mesa vazia: o efeito e bem menor que o das duas varandas
+  apontado no ciclo anterior. Fica registrado, nao reprovado.
+
+- **A fila de recortes aprovados acabou, e isso e bloqueio para o proximo post.**
+  `sala-reuniao-tijolo.webp` a 38% era o ultimo da ordem de `fotos.json`, e foi
+  consumido aqui. O arquivo foi atualizado: `ordem` esta vazia e os dois
+  consumidos ficaram registrados em `consumidos`. Pela secao 4c, do proximo post
+  em diante **nao existe capa sem foto nova**, e pedir foto e condicao de escalar,
+  nao decisao do loop.
+
+- **O JSON-LD continua injetado no cliente, com os quatro tipos presentes no DOM**
+  (`Organization`, `BlogPosting`, `BreadcrumbList`, `FAQPage`, lidos pelo
+  `check-post.mjs`). Nao e regressao e nao foi mexido. O Rich Results Test por URL
+  ao vivo segue sem rodar, por falta de navegador autenticado, e o criterio de 10
+  pontos perdeu 1 ponto por isso, como nos ciclos anteriores.
+
+- **Condicao de escalar 7:** o agendamento segue `cron: '0 10 * * 2,4'` e
+  `enabled: true`. Nada foi alterado.
+
+**Proximo ciclo:** a lista de impacto tem tres itens, e o primeiro virou bloqueio.
+
+1. **Fotos novas, na horizontal e enviadas como arquivo, nao como foto do
+   WhatsApp.** Deixou de ser pedido e virou bloqueio: nao ha mais recorte
+   aprovado, e a secao 4c proibe repetir sala. Ambientes que ainda nao aparecem em
+   capa nenhuma: recepcao, fachada, copa, alguem em ligacao de fone, quadro com o
+   funil.
+2. **Acrescentar hosts a lista do ambiente `Default`.** `www.rdstation.com`
+   (pedido no ciclo 22 e ainda fora) mais `wesow.com.br`, `nextleads.com.br` e
+   `contactsdr.com.br`, que sao quem de fato ranqueia nos termos de decisao do
+   nicho. Sem eles o criterio de 12 pontos e cumprido contra um concorrente so, e a
+   escolha de pauta comeca a ser enviesada pela lista de hosts.
+3. **Autorizar o conector `searchconsole` do Windsor.ai**, pelo link de OAuth
+   entregue no relatorio e na notificacao. Destrava a faixa de 8 a 30, que e o
+   instrumento que falta para o passo 3 do passe 3 trocar pauta por manutencao com
+   base em dado em vez de leitura do acervo. Decimo quarto ciclo pendente.
+
+Como sempre: nunca medir indexacao por `site:` sozinho, nunca pela sonda de titulo
+sozinha, e nunca por cor de etapa do Actions. Ao ler execucao agendada, mapea-la ao
+slot anterior a ela, nunca a data em que disparou.
+
+## 7b. Estado anterior (10/12/2026)
 
 - **Primeiro ciclo em vinte e dois que entrega artigo, e a aritmética que
   reprovava os vinte e um anteriores foi medida, não presumida.** A seção 7
@@ -1042,7 +1214,7 @@ título sozinha, e nunca por cor de etapa do Actions: pelo texto do log e pelo
 relatório de indexação. Ao ler execução agendada, mapeá-la ao slot anterior a
 ela, nunca à data em que disparou.
 
-## 7b. Estado anterior (08/12/2026, com atualização de 09/12/2026)
+## 7c. Estado anterior (08/12/2026, com atualização de 09/12/2026)
 
 > **Atualização de 09/12/2026, e é a que muda o ciclo seguinte: o egresso de
 > rede foi liberado.** Esta entrada foi escrita em 08/12 com os onze hosts em
@@ -1280,7 +1452,7 @@ relatório de indexação, que agora existe. Ao ler execução agendada, mapeá-
 slot anterior a ela, nunca à data em que disparou, e lembrar que ela serve o
 ciclo seguinte, não o próprio.
 
-## 7c. Estado anterior (03/12/2026, com atualização de 07/12/2026)
+## 7d. Estado anterior (03/12/2026, com atualização de 07/12/2026)
 
 **Atualização de 07/12/2026, feita localmente (vale sobre o resto desta seção):**
 
@@ -1496,7 +1668,7 @@ ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
 depois do deploy. Ao ler execucao agendada, mapea-la ao slot anterior a ela,
 nunca a data em que disparou.
 
-## 7d. Estado anterior (01/12/2026)
+## 7e. Estado anterior (01/12/2026)
 
 - **Decimo nono ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
   rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior
