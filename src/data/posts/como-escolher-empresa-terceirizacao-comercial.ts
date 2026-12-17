@@ -258,7 +258,7 @@ export const post: Post = {
     {
       pergunta: 'Terceirização comercial e agência de marketing são a mesma coisa?',
       resposta:
-        'Não, e confundir as duas é o que gera a maior parte da frustração. Agência de marketing responde por demanda gerada, como visitas, formulários e leads; terceirização comercial responde por contato ativo com quem decide e por reunião agendada. Uma proposta que mistura entregáveis dos dois mundos sem separar as metas costuma não entregar bem nenhum dos dois.',
+        'Não, e confundir as duas é o que gera a maior parte da frustração. Agência de marketing responde por demanda gerada, como visitas, formulários e leads; terceirização comercial responde por contato ativo com quem decide e por reunião agendada. Uma proposta que mistura entregáveis dos dois mundos sem separar as metas costuma não entregar bem nenhum dos dois. A comparação completa, com a conta para descobrir qual das duas contratar primeiro, está em [terceirização comercial ou agência de marketing](/blog/terceirizacao-comercial-ou-agencia-de-marketing).',
     },
     {
       pergunta: 'Qual prazo de contrato é razoável para terceirização comercial?',

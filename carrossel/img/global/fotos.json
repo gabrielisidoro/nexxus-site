@@ -77,6 +77,17 @@
         "post": "escolher-empresa-terceirizacao",
         "data": "2026-12-15",
         "nota": "Ficou separado de quem-fecha-a-venda e quantas-reunioes-sdr, da mesma sala, conforme o cuidado registrado."
+      },
+      {
+        "capa": null,
+        "og": {
+          "foto": "equipe-janela.webp",
+          "y": 63,
+          "classe": "og clara"
+        },
+        "post": "terceirizacao-ou-agencia",
+        "data": "2026-12-17",
+        "nota": "Sem capa: a fila de recortes acabou e nao chegou foto nova, entao cover null (placeholder de marca) ate o Gabriel mandar foto. O og usa equipe-janela, que so serve como og. O recorte aprovado de 66% deixava o logo NIKE da mochila legivel no rodape; 58% e abaixo leem 'rexxus' no banner; 63% nao mostra nenhum dos dois."
       }
     ]
   }

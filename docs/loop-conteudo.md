@@ -957,7 +957,67 @@ Registradas porque já custaram tempo:
 
 ---
 
-## 7. Estado atual (15/12/2026)
+## 7. Estado atual (17/12/2026)
+
+- **Terceiro ciclo seguido com artigo, e o primeiro publicado sem capa de foto.**
+  Pauta nova: `terceirizacao-comercial-ou-agencia-de-marketing`, item 3 da lista
+  da secao 2b, intencao informacional (a de terca foi comercial, como a secao 2
+  pede). Nota do verificador **89 contra corte de 85**; os dois criterios que
+  puxaram para baixo sao os de sempre (superacao de SERP contra um concorrente
+  legivel so, 75) e o novo (ativos tecnicos em 60, porque nao ha capa).
+
+- **`cover: null` por condicao de escalar, nao por falta de Chrome.** A fila de
+  recortes acabou em 15/12 e nenhuma foto nova chegou em `img/global/`. A secao 4c
+  proibe repetir ambiente, entao o card usa o placeholder de marca que o
+  `PostCover` ja suporta (degrade azul com icone). Passe 4 olhou o card em `/blog`,
+  na home e no topo do artigo, desktop e mobile: renderiza limpo, chip unico, sem
+  texto gravado. Destoa dos cards com foto, e e esse o sinal visual do pedido de
+  foto. Quando a foto chegar, basta gerar o `.cover`, converter e preencher o campo.
+
+- **O `ogImage` usa `equipe-janela.webp` a 63%, e nao os 66% aprovados em 29/09.**
+  Olhado o cartao gerado, os 66% deixavam o logo NIKE da mochila legivel no rodape.
+  Folha de recortes de 30% a 66%: de 58% para baixo o banner le "rexxus"; 63% nao
+  mostra nenhum dos dois. Registrado em `fotos.json`, chave `consumidos`. A
+  `equipe-janela` segue servindo so como og.
+
+- **Achado para o dono, sem acao do loop:** o banner do escritorio, visivel na capa
+  de `meta-vendas-2027` e no og novo, diz **"Marketing & Outsourcing"**. O site
+  descreve so operacao comercial em `/servicos`. O artigo novo foi escrito para nao
+  afirmar que a Nexxus fica fora do marketing (a frase "apesar da palavra agencia no
+  endereco" foi cortada), porque dizer o que a Nexxus nao vende e decisao de
+  posicionamento, condicao de escalar 2.
+
+- **Passe 3: 15 de 16 URLs em "Enviada e indexada"**, lido no texto do log do run 74
+  (agendado, slot de terca 15/12 as 09:17, disparado 16/12 as 04:21:47, atraso de
+  19h04m, dentro da amplitude de 4h55 a 21h41). A unica fora e
+  `como-escolher-empresa-terceirizacao-comercial`, em "Detectada, mas nao indexada"
+  com rastreio "nunca", dois dias depois de publicada. Ela recebia link so da
+  listagem e dos relacionados, **zero links de corpo**. Recebeu dois contextuais
+  vindos de paginas indexadas (`quanto-custa-terceirizar-time-de-vendas` e
+  `terceirizacao-comercial-nao-deu-resultado`). Isso nao contradiz a armadilha de
+  rede saturada da secao 6, que fala dos posts antigos: post novo sem link de corpo
+  e exatamente o orfao que o passe 2 manda evitar. O post novo deste ciclo ja nasce
+  com dois links de corpo (`quanto-custa` e `como-escolher`).
+
+- **Faixa de 8 a 30 segue sem instrumento, decimo quinto ciclo.** `get_connectors`
+  do Windsor.ai devolve `facebook` e `instagram` inativo, nenhuma conta de
+  `searchconsole`. A sonda `site:` nao foi usada, como manda a secao 4b.
+
+- **Rede: mesma lista de hosts de 15/12.** `v4company.com`, `mailchimp.com` e
+  `ohub.com.br`, que ranqueiam no termo, deram `connect_rejected`. Dados do artigo
+  vieram so de paginas lidas: Panorama Leadster 2025 via Agendor e Inside Sales
+  Benchmark 2022 da Meetime (idade declarada na frase).
+
+**Proximo ciclo:** os tres itens de 15/12 continuam, e o primeiro ficou mais urgente.
+
+1. **Fotos novas**, na horizontal e como arquivo. Ja ha um post no ar com placeholder.
+2. **Hosts:** `www.rdstation.com`, `v4company.com`, `wesow.com.br`,
+   `nextleads.com.br`, `contactsdr.com.br`.
+3. **Conector `searchconsole` do Windsor.ai.**
+4. Reinspecionar `como-escolher-empresa-terceirizacao-comercial` e o post novo pelo
+   log do `workflow_run` deste push e do proximo.
+
+## 7a. Estado anterior (15/12/2026)
 
 - **Segundo ciclo seguido que entrega artigo, e o primeiro com pauta nova desde
   que o egresso abriu.** O ciclo 22 fez manutencao (reescrita de

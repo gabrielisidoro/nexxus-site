@@ -147,7 +147,7 @@ export const post: Post = {
     { type: 'h2', text: 'O que precisa estar dentro do valor, seja qual for o fornecedor' },
     {
       type: 'p',
-      text: 'Comparar propostas só faz sentido quando o escopo é o mesmo. Uma proposta de R$ 8.000 e outra de R$ 15.000 podem ser a mesma coisa ou coisas completamente diferentes. Antes de olhar o número, verifique se estão inclusos:',
+      text: 'Comparar propostas só faz sentido quando o escopo é o mesmo. Uma proposta de R$ 8.000 e outra de R$ 15.000 podem ser a mesma coisa ou coisas completamente diferentes. Antes de olhar o número, verifique se estão inclusos: Proposta de agência de marketing que promete reunião na agenda entra na mesma checagem, e a fronteira entre os dois escopos está em [terceirização comercial ou agência de marketing](/blog/terceirizacao-comercial-ou-agencia-de-marketing).',
     },
     {
       type: 'ul',
@@ -162,6 +162,10 @@ export const post: Post = {
     },
 
     { type: 'h2', text: 'Sete perguntas para fazer antes de assinar' },
+    {
+      type: 'p',
+      text: 'As sete abaixo tratam de preço e escopo. As respostas que desqualificam um fornecedor e as cláusulas que precisam ir para o papel estão em [como escolher empresa de terceirização comercial](/blog/como-escolher-empresa-terceirizacao-comercial).',
+    },
     {
       type: 'ul',
       items: [

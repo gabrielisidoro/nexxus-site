@@ -18,10 +18,11 @@ import { post as p8 } from './terceirizacao-comercial-nao-deu-resultado'
 import { post as p9 } from './quem-fecha-a-venda-prospeccao-terceirizada'
 import { post as p10 } from './como-definir-meta-de-vendas-2027'
 import { post as p11 } from './como-escolher-empresa-terceirizacao-comercial'
+import { post as p12 } from './terceirizacao-comercial-ou-agencia-de-marketing'
 
 export type { Post, PostBlock, PostFaq } from './types'
 
-const registered: Post[] = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11]
+const registered: Post[] = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12]
 
 /** Todos os posts, ordenados do mais recente para o mais antigo */
 export const allPosts: Post[] = [...registered].sort(

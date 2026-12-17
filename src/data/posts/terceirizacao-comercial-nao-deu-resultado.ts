@@ -144,7 +144,7 @@ export const post: Post = {
     { type: 'h2', text: 'O que checar no contrato antes de trocar' },
     {
       type: 'p',
-      text: 'Decidida a troca, a ordem importa. Sair mal custa mais que ficar mais um trimestre, porque a operação nova começa sem histórico e sem base.',
+      text: 'Decidida a troca, a ordem importa. Sair mal custa mais que ficar mais um trimestre, porque a operação nova começa sem histórico e sem base. Para não repetir o erro na escolha do próximo fornecedor, as perguntas e cláusulas de contrato estão em [como escolher empresa de terceirização comercial](/blog/como-escolher-empresa-terceirizacao-comercial).',
     },
     {
       type: 'ul',
