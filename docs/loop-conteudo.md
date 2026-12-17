@@ -1017,6 +1017,17 @@ Registradas porque já custaram tempo:
 4. Reinspecionar `como-escolher-empresa-terceirizacao-comercial` e o post novo pelo
    log do `workflow_run` deste push e do proximo.
 
+**Leitura depois do push (run 75, `workflow_run`, 17/12 as 10:17 UTC):** cache
+purgado, sitemap reenviado e IndexNow com 17 URLs, ou seja itens a) e b) da
+checklist feitos pela automacao. Indexacao: 15 de 17 PASS. O post novo ja aparece
+como "Detectada, mas nao indexada" (veio do sitemap). E
+`como-escolher-empresa-terceirizacao-comercial` **mudou de "Detectada, mas nao
+indexada" para "O Google nao reconhece o URL"** entre o run 74 e o 75, sem nenhuma
+mudanca tecnica na URL (canonical, sitemap e HTML cru conferidos). Nao e 404 nem
+redirecionamento, entao nao aciona escalar: e o estado mais cru da fila e pede
+solicitacao manual de indexacao, que esta na checklist. Conferir de novo no
+proximo ciclo; se repetir, registrar como oscilacao da API de inspecao.
+
 ## 7a. Estado anterior (15/12/2026)
 
 - **Segundo ciclo seguido que entrega artigo, e o primeiro com pauta nova desde
