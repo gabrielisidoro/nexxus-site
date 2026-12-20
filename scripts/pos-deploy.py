@@ -370,7 +370,9 @@ def desempenho(hoje=None):
     if linhas is None:
         resumo('- Desempenho: **falhou** (' + erro + ')')
         return 1
-    linhas = [l for l in linhas if not MARCA.search(l['keys'][1])]
+    # A propriedade e de dominio e inclui subdominios (economizai.*): so o site.
+    linhas = [l for l in linhas if not MARCA.search(l['keys'][1])
+              and l['keys'][0].startswith('https://nexxusagencia.com.br')]
 
     resumo('')
     resumo('## Desempenho (' + inicio.isoformat() + ' a ' + fim.isoformat() + ')')
