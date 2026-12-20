@@ -205,7 +205,8 @@ Responde por: **este artigo vai entrar no índice, e os anteriores estão
 melhorando?** Este passe roda **antes** de escrever o artigo novo, porque
 manutenção rende mais que volume num site de baixa autoridade.
 
-Rotina de manutenção, toda execução, no Search Console:
+Rotina de manutenção, toda execução, lida no log do `pos-deploy.yml` (etapas
+"Relatorio de indexacao" e "Relatorio de desempenho", ver seção 4b):
 
 0. **O rastreador está recebendo conteúdo?** Antes de qualquer diagnóstico de
    link, `curl -s <url no gh-pages> | wc -c` num post. Menos de 5 KB significa
@@ -229,7 +230,7 @@ Rotina de manutenção, toda execução, no Search Console:
 4. **Cobertura do sitemap.** Páginas descobertas no Search Console tem que bater
    com o número de URLs do sitemap. Divergiu, investigar.
 
-Depois de publicar: reenviar o sitemap, solicitar indexação da URL nova, e
+Depois de publicar, o `pos-deploy.yml` reenvia o sitemap e avisa o IndexNow sozinho, e
 **voltar a inspecionar em 3 a 5 dias** para confirmar o estado. Só aí o ciclo
 fecha.
 
@@ -305,7 +306,10 @@ verificados, nesta ordem:
 8. Verificação no domínio: status 200, `og:type=article` e `og:image` apontando
    para a capa do post.
 9. Sitemap reenviado no Search Console (URL completa, não caminho relativo).
-10. Indexação solicitada para a URL do post na Inspeção de URLs.
+10. ~~Indexação solicitada na Inspeção de URLs.~~ Retirado em 20/12/2026: não
+    existe API para página comum, e não é tarefa do Gabriel. O caminho
+    automático é sitemap reenviado, IndexNow e link de corpo vindo de página
+    indexada. Os passos 7 e 9 são feitos pelo `pos-deploy.yml` (seção 4b).
 
 Depois do passo 10 não há mais nada a fazer: a URL entra na fila de rastreio
 prioritário do Google e a indexação leva de dias a semanas. Voltar a inspecionar
@@ -320,6 +324,15 @@ depois os reescritos. O resto fica para a execução seguinte.
 ---
 
 ## 4b. Pós-deploy automático (desde 29/09/2026)
+
+> **Regra desde 20/12/2026, decisão do Gabriel: nenhuma tarefa operacional vai
+> para ele.** Purga, sitemap, IndexNow, estado de indexação e desempenho são
+> automáticos. O relatório do ciclo **não** tem "checklist pendente para o
+> Gabriel" com purga, sitemap ou solicitação de indexação, mesmo que o prompt
+> agendado ainda peça (este documento vence o prompt). Para ele só vão decisões
+> que são dele (seção 5) e o que não tem automação possível, como foto nova do
+> escritório. O prompt da rotina foi criado fora de sessão e não pode ser
+> editado pelo agente: ajuste-o em claude.ai/code/routines quando der.
 
 O workflow `.github/workflows/pos-deploy.yml` roda depois de cada deploy e faz,
 pelo runner do GitHub, os passos 7 e 9 da definição de pronto: espera o Pages
@@ -338,16 +351,22 @@ Como o loop usa isso, a cada ciclo:
   atualmente não indexada" contra "Rastreada, atualmente não indexada"), que a
   busca `site:` não distingue e que decide a ação da seção 3b.
 - **Depois do push**, conferir a execução disparada pelo deploy. Se as etapas
-  de purge e sitemap aparecem como feitas, **tirar os itens a) e b) da checklist
-  do Gabriel**. Se aparecem como puladas, os secrets ainda não foram
-  cadastrados e os itens continuam na checklist. Se falharam, reportar o erro
-  do log.
-- **Solicitar indexação continua manual.** Não existe API para página comum.
-  Listar na checklist as URLs que o relatório marcou como não indexadas, na
-  ordem de prioridade acima.
-- Consultas, impressões e cliques **não** saem no relatório do Actions, porque
-  o repositório é público e o Summary também. Desempenho vem pelo conector de
-  Search Console do Windsor.ai, quando estiver conectado.
+  de purge e sitemap aparecem como feitas no texto do log, registrar no
+  relatório. Se falharam, reportar o erro do log como falha de automação a
+  corrigir no código, nunca como tarefa manual do Gabriel.
+- **Solicitar indexação não é mais item de ninguém.** Não existe API para página
+  comum, e a regra acima tira o clique da mão do Gabriel. Post fora do índice se
+  trata com o que é automático: link de corpo vindo de página já indexada,
+  sitemap e IndexNow.
+- **Desempenho sai do próprio workflow desde 20/12/2026**, etapa "Relatorio de
+  desempenho" (`scripts/pos-deploy.py desempenho`), pela mesma conta de serviço do
+  Search Console. Como o Summary é público, ela **nunca imprime impressões nem
+  cliques**: só página, consulta e posição média, que qualquer pessoa vê
+  pesquisando no Google. Traz as consultas em posição 8 a 30 (pauta de
+  manutenção), as consultas na primeira página sem clique (reescrever title e
+  excerpt) e se impressões ou cliques caíram mais de 30% semana contra semana
+  (condição de escalar 4). Consultas com o nome da marca ficam de fora. O
+  conector `searchconsole` do Windsor.ai deixou de ser necessário.
 
 ---
 
@@ -1007,6 +1026,15 @@ Registradas porque já custaram tempo:
   `ohub.com.br`, que ranqueiam no termo, deram `connect_rejected`. Dados do artigo
   vieram so de paginas lidas: Panorama Leadster 2025 via Agendor e Inside Sales
   Benchmark 2022 da Meetime (idade declarada na frase).
+
+**Atualizacao de 20/12/2026, a pedido do Gabriel ("o checklist pendente voce
+precisa fazer tudo no automatico, nao eu"):** hosts `www.rdstation.com`,
+`v4company.com`, `wesow.com.br`, `nextleads.com.br` e `contactsdr.com.br`
+liberados no ambiente `Default` (aprovado na sessao); desempenho do Search
+Console passou a sair do `pos-deploy.yml`, sem Windsor; e a checklist de purga,
+sitemap e solicitacao de indexacao deixou de existir (secao 4b). Itens 2 e 3 da
+lista abaixo estao resolvidos. Sobra so a foto, que nao tem automacao sem
+quebrar a regra de "foto real, nunca banco nem IA".
 
 **Proximo ciclo:** os tres itens de 15/12 continuam, e o primeiro ficou mais urgente.
 

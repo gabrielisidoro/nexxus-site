@@ -22,13 +22,23 @@ em Actions > "Pos-deploy (cache e Search Console)" > Run workflow.
 **Cada etapa pula sem erro enquanto o secret dela não existir.** Dá para
 cadastrar só o Cloudflare hoje e o Google depois.
 
-## O que continua manual
+## Desempenho, sem expor número
 
-**Solicitar indexação** na Inspeção de URLs. O Google não expõe esse botão em
-API nenhuma para página comum. A Indexing API existe, mas só é suportada para
-vaga de emprego e transmissão ao vivo, e usá-la para blog é justamente o tipo de
-atalho que o Google trata como abuso. O relatório da etapa 4 diz quais URLs
-precisam do clique, em ordem.
+O modo `desempenho` (etapa "Relatorio de desempenho") consulta o relatório de
+Desempenho pela mesma conta de serviço e publica no Summary só página, consulta e
+posição média: consultas em posição 8 a 30, consultas na primeira página sem
+clique, e se impressões ou cliques caíram mais de 30% semana contra semana.
+Impressões e cliques nunca são impressos, porque o Summary de repositório público
+é visível para qualquer um. Limiares de volume ficam no código, consultas com o
+nome da marca ficam de fora.
+
+## O que não existe em API
+
+**Solicitar indexação** na Inspeção de URLs não tem API para página comum. A
+Indexing API só é suportada para vaga de emprego e transmissão ao vivo, e usá-la
+para blog é o tipo de atalho que o Google trata como abuso. Desde 20/12/2026 isso
+deixou de ser tarefa de alguém: o caminho é sitemap reenviado, IndexNow e link de
+corpo vindo de página já indexada, todos automáticos.
 
 ## Setup, uma vez só
 

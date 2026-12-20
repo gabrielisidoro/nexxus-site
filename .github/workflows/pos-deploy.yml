@@ -100,3 +100,10 @@ jobs:
       - name: Relatorio de indexacao
         if: ${{ !cancelled() }}
         run: python scripts/pos-deploy.py relatorio
+
+      # Consultas em posicao 8 a 30, consultas sem clique e queda semanal, sem
+      # imprimir impressoes nem cliques (o Summary e publico). Substitui o
+      # conector do Windsor.ai, que exigia autorizacao manual.
+      - name: Relatorio de desempenho
+        if: ${{ !cancelled() }}
+        run: python scripts/pos-deploy.py desempenho

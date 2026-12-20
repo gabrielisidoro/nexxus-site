@@ -17,9 +17,16 @@ Modos:
                   e assim que post novo chega rapido nas respostas de IA. Nao
                   precisa de secret: a chave e publica, servida em /<chave>.txt.
 
-O relatorio nao traz consultas, impressoes nem cliques: o repositorio e publico,
-e log e Summary do Actions de repositorio publico ficam visiveis para qualquer
-um. Desempenho e dado proprio da Nexxus e sai pelo conector do Windsor.ai.
+  desempenho      o que o passe 3 do loop precisa do relatorio de Desempenho:
+                  consultas em posicao media de 8 a 30, consultas com
+                  impressao e zero clique, e se impressoes ou cliques cairam
+                  mais de 30% semana contra semana (condicao de escalar 4).
+
+O repositorio e publico, e log e Summary do Actions de repositorio publico ficam
+visiveis para qualquer um. Por isso o modo desempenho nunca imprime impressoes
+nem cliques: so a consulta, a pagina e a posicao media, que qualquer pessoa ve
+pesquisando no Google. Os limiares de volume sao aplicados aqui dentro e nao
+aparecem. Consultas com o nome da marca ficam de fora.
 
 Um modo cuja credencial nao existe avisa e sai com 0: o workflow nao fica
 vermelho enquanto os secrets nao forem cadastrados.
@@ -319,12 +326,120 @@ def indexnow():
     return 0
 
 
+ANALYTICS = WEBMASTERS + '/searchAnalytics/query'
+# A Search Console fecha os dados com cerca de 3 dias de atraso.
+ATRASO_DADOS = 3
+JANELA_DIAS = 28
+MIN_IMPRESSOES_FAIXA = 5
+MIN_IMPRESSOES_SEM_CLIQUE = 20
+QUEDA_ESCALAR = 0.30
+MAX_LINHAS = 15
+MARCA = re.compile(r'nex+us', re.I)
+
+
+def _consultar(token, inicio, fim, dimensoes):
+    corpo = {'startDate': inicio.isoformat(), 'endDate': fim.isoformat(),
+             'dimensions': dimensoes, 'rowLimit': 1000, 'dataState': 'final'}
+    resp = requests.post(ANALYTICS, headers=_cabecalho(token), json=corpo,
+                         timeout=TIMEOUT_HTTP)
+    if not resp.ok:
+        return None, 'HTTP ' + str(resp.status_code) + _explicar_403(resp)
+    return resp.json().get('rows', []), ''
+
+
+def _caminho(url):
+    return url.replace('https://nexxusagencia.com.br', '') or '/'
+
+
+def _variacao(atual, anterior):
+    if anterior <= 0:
+        return None
+    return (atual - anterior) / anterior
+
+
+def desempenho(hoje=None):
+    token = _token_gsc()
+    if not token:
+        resumo('- Desempenho: **pulado**, ' + SEM_CREDENCIAL_GSC + '.')
+        return 0
+    hoje = hoje or datetime.date.today()
+    fim = hoje - datetime.timedelta(days=ATRASO_DADOS)
+    inicio = fim - datetime.timedelta(days=JANELA_DIAS - 1)
+
+    linhas, erro = _consultar(token, inicio, fim, ['page', 'query'])
+    if linhas is None:
+        resumo('- Desempenho: **falhou** (' + erro + ')')
+        return 1
+    linhas = [l for l in linhas if not MARCA.search(l['keys'][1])]
+
+    resumo('')
+    resumo('## Desempenho (' + inicio.isoformat() + ' a ' + fim.isoformat() + ')')
+    resumo('')
+    resumo('Sem impressoes nem cliques: o Summary e publico. So consulta, pagina e '
+           'posicao media, ordenadas por volume.')
+
+    faixa = sorted((l for l in linhas if 8 <= l['position'] <= 30
+                    and l['impressions'] >= MIN_IMPRESSOES_FAIXA),
+                   key=lambda l: -l['impressions'])[:MAX_LINHAS]
+    resumo('')
+    resumo('### Consultas em posicao media de 8 a 30 (pauta de manutencao)')
+    resumo('')
+    if faixa:
+        resumo('| Pagina | Consulta | Posicao media |')
+        resumo('|---|---|---|')
+        for l in faixa:
+            resumo('| ' + _caminho(l['keys'][0]) + ' | ' + _celula(l['keys'][1])
+                   + ' | ' + f"{l['position']:.1f}" + ' |')
+    else:
+        resumo('Nenhuma consulta com volume minimo nessa faixa.')
+
+    sem_clique = sorted((l for l in linhas if l['clicks'] == 0 and l['position'] < 8
+                         and l['impressions'] >= MIN_IMPRESSOES_SEM_CLIQUE),
+                        key=lambda l: -l['impressions'])[:MAX_LINHAS]
+    resumo('')
+    resumo('### Na primeira pagina e sem clique (title e description nao vendem)')
+    resumo('')
+    if sem_clique:
+        resumo('| Pagina | Consulta | Posicao media |')
+        resumo('|---|---|---|')
+        for l in sem_clique:
+            resumo('| ' + _caminho(l['keys'][0]) + ' | ' + _celula(l['keys'][1])
+                   + ' | ' + f"{l['position']:.1f}" + ' |')
+    else:
+        resumo('Nenhuma.')
+
+    semana_fim = fim
+    semana_ini = fim - datetime.timedelta(days=6)
+    antes_fim = semana_ini - datetime.timedelta(days=1)
+    antes_ini = antes_fim - datetime.timedelta(days=6)
+    atual, e1 = _consultar(token, semana_ini, semana_fim, ['date'])
+    anterior, e2 = _consultar(token, antes_ini, antes_fim, ['date'])
+    resumo('')
+    resumo('### Semana contra semana (' + semana_ini.isoformat() + ' a '
+           + semana_fim.isoformat() + ' contra os 7 dias anteriores)')
+    resumo('')
+    if atual is None or anterior is None:
+        resumo('- Comparacao **falhou** (' + (e1 or e2) + ')')
+        return 1
+    for metrica in ('impressions', 'clicks'):
+        nome = 'Impressoes' if metrica == 'impressions' else 'Cliques'
+        v = _variacao(sum(l[metrica] for l in atual), sum(l[metrica] for l in anterior))
+        if v is None:
+            resumo('- ' + nome + ': sem base na semana anterior.')
+        elif v <= -QUEDA_ESCALAR:
+            resumo('- ' + nome + ': **QUEDA MAIOR QUE 30%** (condicao de escalar 4).')
+        else:
+            resumo('- ' + nome + ': ' + ('subiu' if v > 0 else 'estavel ou queda menor que 30%') + '.')
+    return 0
+
+
 MODOS = {
     'aguardar-pages': aguardar_pages,
     'purgar': purgar,
     'sitemap': sitemap,
     'relatorio': relatorio,
     'indexnow': indexnow,
+    'desempenho': desempenho,
 }
 
 if __name__ == '__main__':
