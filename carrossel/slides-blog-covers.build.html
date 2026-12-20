@@ -49,6 +49,39 @@
   }
 
   /* ========================================================================
+     CAPA GRÁFICA (.cover.grafica) — só quando não há foto livre (seção 4c do
+     docs/loop-conteudo.md). Mesmo tamanho 3/2, sem texto. O motivo (funil,
+     alvo ou barras) e a posição do brilho mudam por post para o /blog não
+     mostrar dois cards iguais. data-motivo e --x/--y vêm do bloco.
+     ===================================================================== */
+  .cover.grafica {
+    background:
+      radial-gradient(ellipse 70% 80% at var(--x,72%) var(--y,30%), rgba(23,94,255,.55) 0%, rgba(23,94,255,0) 60%),
+      linear-gradient(155deg, #0b1633 0%, #060a16 70%);
+  }
+  .cover.grafica .trama {
+    position:absolute; inset:0; opacity:.10;
+    background-image:linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse at var(--x,72%) var(--y,30%), #000 0%, transparent 70%);
+  }
+  .cover.grafica svg.motivo { position:absolute; inset:0; width:100%; height:100%; }
+  /* Sem marca grande no fundo: com o logo do canto, leria como logo duplicado.
+     Motivos prontos para copiar (troque so data-slug, data-motivo e --x/--y,
+     e nao repita o motivo da capa grafica anterior):
+     alvo   -> ver o bloco de terceirizacao-ou-agencia abaixo.
+     funil  -> <g stroke="none"><rect x="200" y="230" width="1100" height="70" rx="35" fill="#175eff" fill-opacity=".18"/>
+               <rect x="300" y="340" width="900" height="70" rx="35" fill="#175eff" fill-opacity=".28"/>
+               <rect x="420" y="450" width="660" height="70" rx="35" fill="#175eff" fill-opacity=".42"/>
+               <rect x="540" y="560" width="420" height="70" rx="35" fill="#175eff" fill-opacity=".6"/>
+               <rect x="660" y="670" width="180" height="70" rx="35" fill="#5c8aff"/></g>
+     barras -> <g stroke="none"><rect x="260" y="640" width="120" height="180" rx="14" fill="#175eff" fill-opacity=".2"/>
+               <rect x="440" y="560" width="120" height="260" rx="14" fill="#175eff" fill-opacity=".3"/>
+               <rect x="620" y="470" width="120" height="350" rx="14" fill="#175eff" fill-opacity=".42"/>
+               <rect x="800" y="360" width="120" height="460" rx="14" fill="#175eff" fill-opacity=".56"/>
+               <rect x="980" y="240" width="120" height="580" rx="14" fill="#5c8aff"/></g> */
+  /* ========================================================================
      CARTÃO SOCIAL (.og) — 1200x630. Aqui o título GRAVADO faz sentido,
      porque no WhatsApp e no LinkedIn não existe card com texto ao lado.
      ===================================================================== */
@@ -148,6 +181,24 @@
 <div class="cover" data-slug="escolher-empresa-terceirizacao">
   <div class="photo" style="background-image:url('img/global/sala-reuniao-tijolo.webp'); background-position:center 38%;"></div>
   <div class="grade"></div><div class="edge"></div><img class="logo" alt="">
+</div>
+
+<!-- Capa gráfica: sem foto livre em 17/12/2026 (fila de recortes vazia). Motivo alvo. -->
+<div class="cover grafica" data-slug="terceirizacao-ou-agencia" data-motivo="alvo" style="--x:70%; --y:38%;">
+  <div class="trama"></div>
+  <svg class="motivo" viewBox="0 0 1500 1000" fill="none" aria-hidden="true">
+    <g transform="translate(1050 380)" stroke="#5c8aff">
+      <circle r="330" stroke-opacity=".16" stroke-width="2"/>
+      <circle r="250" stroke-opacity=".24" stroke-width="2"/>
+      <circle r="170" stroke-opacity=".38" stroke-width="3"/>
+      <circle r="92" stroke-opacity=".6" stroke-width="4"/>
+      <circle r="26" fill="#175eff" stroke="none"/>
+    </g>
+    <path d="M150 760 C 450 700, 700 560, 1000 410" stroke="#ffffff" stroke-opacity=".28" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+    <circle cx="150" cy="760" r="10" fill="#ffffff" fill-opacity=".35"/>
+  </svg>
+  <div class="edge"></div>
+  <img class="logo" alt="Nexxus">
 </div>
 
 <!-- ══════════ CARTÕES SOCIAIS (1200x630, com título) ══════════ -->

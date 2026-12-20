@@ -388,9 +388,19 @@ card duas vezes. O Gabriel mandou 4 fotos novas em 29/09. Regras a partir daqui:
   `/blog` contra as 9 capas. `equipe-janela` não serve de capa (o banner lê
   "rexxus" pela dobra do tecido, ou o logo NIKE de uma mochila fica no centro)
   e `estudio-mesa` também não (lê como mais uma sala vazia com mesa e TV).
-- **Do terceiro post novo em diante, não há capa sem foto nova.** Nenhum outro
-  recorte da sala de reunião nem do estúdio passa. Se faltar foto, pedir ao
-  Gabriel antes de repetir: é condição de escalar, não decisão do loop.
+- **Sem foto livre, a capa é gráfica, e isso não é mais condição de escalar
+  (decisão do Gabriel em 20/12/2026: "pode fazer se necessário").** Nenhum outro
+  recorte da sala de reunião nem do estúdio passa, e repetir foto continua
+  proibido. Quando `checar-fotos.mjs` não mostrar foto livre com recorte
+  aprovado, use um bloco `.cover grafica` em `slides-blog-covers.html`: fundo
+  escuro de marca, brilho azul e um motivo geométrico (alvo, funil ou barras,
+  modelos no comentário do CSS), **sem texto e sem marca grande no fundo** (com o
+  logo do canto, leria como logo duplicado). Troque o motivo e o `--x/--y` a cada
+  capa: o `checar-fotos.mjs` reprova duas capas gráficas seguidas com o mesmo
+  motivo. O `ogImage` continua com foto (o og não aparece no `/blog`) e segue a
+  regra de olhar o cartão gerado. Foto nova, quando o Gabriel mandar, volta a ter
+  prioridade sobre a capa gráfica, mas a falta dela não para o ciclo nem vai para
+  a notificação como pendência.
 - **Foto nova sem recorte aprovado:** rodar
   `node carrossel/testar-enquadramento.mjs img/global/<foto>.webp`, que gera a
   folha com todas as faixas 3/2 e og rotuladas pelo y% do `background-position`,
@@ -1038,7 +1048,8 @@ quebrar a regra de "foto real, nunca banco nem IA".
 
 **Proximo ciclo:** os tres itens de 15/12 continuam, e o primeiro ficou mais urgente.
 
-1. **Fotos novas**, na horizontal e como arquivo. Ja ha um post no ar com placeholder.
+1. ~~Fotos novas~~: resolvido em 20/12 com a capa grafica automatica (secao 4c). O
+   post de 17/12 trocou o placeholder pela capa grafica de motivo alvo.
 2. **Hosts:** `www.rdstation.com`, `v4company.com`, `wesow.com.br`,
    `nextleads.com.br`, `contactsdr.com.br`.
 3. **Conector `searchconsole` do Windsor.ai.**

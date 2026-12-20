@@ -21,7 +21,16 @@ const bloco = /<div class="cover" data-slug="([^"]+)">\s*<div class="photo" styl
 for (const m of html.matchAll(bloco)) capas.push({ slug: m[1], foto: m[2], y: Number(m[3]) })
 
 const totalCovers = (html.match(/<div class="cover"/g) || []).length
+// Capa grafica (sem foto) entra quando nao ha foto livre, secao 4c. Duas
+// seguidas com o mesmo motivo leem como card repetido no /blog.
+const graficas = [...html.matchAll(/<div class="cover grafica" data-slug="([^"]+)" data-motivo="([^"]+)"/g)].map((m) => ({ slug: m[1], motivo: m[2] }))
 const erros = []
+for (let i = 1; i < graficas.length; i++) {
+  if (graficas[i].motivo === graficas[i - 1].motivo) {
+    erros.push(`capas graficas seguidas com o mesmo motivo "${graficas[i].motivo}": ${graficas[i - 1].slug} e ${graficas[i].slug}`)
+  }
+}
+if (graficas.length) console.log('Capas graficas (sem foto): ' + graficas.map((g) => `${g.slug} [${g.motivo}]`).join(', ') + '\n')
 if (capas.length !== totalCovers) {
   erros.push(`${totalCovers} blocos .cover, mas so ${capas.length} no formato esperado (foto de img/global/ e background-position:center <y>%).`)
 }

@@ -8,7 +8,7 @@ export const post: Post = {
   date: '2026-12-17',
   readingMinutes: 9,
   category: 'Estratégia',
-  cover: null,
+  cover: '/blog/cover-terceirizacao-ou-agencia.jpg',
   ogImage: '/blog/og-terceirizacao-ou-agencia.jpg',
   keywords: [
     'terceirização comercial ou agência de marketing',
