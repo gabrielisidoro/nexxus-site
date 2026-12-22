@@ -2,9 +2,9 @@ import type { Post } from './types'
 
 export const post: Post = {
   slug: 'terceirizar-ou-estruturar-comercial-interno',
-  title: 'Terceirizar ou montar time de vendas interno: como decidir',
+  title: 'Terceirizar a prospecção ou montar time de vendas interno?',
   excerpt:
-    'Terceirizar ou montar time de vendas interno: um diagnóstico com nota de corte, o custo da janela de rampa e a cláusula de saída que quase ninguém exige.',
+    'Terceirizar a prospecção ou treinar o time de vendas interno? Oito perguntas com nota de corte, o custo da rampa e a cláusula de saída que quase ninguém exige.',
   date: '2026-05-26',
   updated: '2026-09-03',
   readingMinutes: 8,
@@ -133,7 +133,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'Peça os seis na proposta, antes de discutir valor. Um fornecedor que trabalha para se tornar indispensável vai relutar em pelo menos três deles. Essa reação, sozinha, já responde boa parte da sua pergunta.',
+      text: 'Peça os seis na proposta, antes de discutir valor. Um fornecedor que trabalha para se tornar indispensável vai relutar em pelo menos três deles. Essa reação, sozinha, já responde boa parte da sua pergunta. As outras cláusulas do contrato, do critério de aceite à propriedade da base, estão em [como escolher empresa de terceirização comercial](/blog/como-escolher-empresa-terceirizacao-comercial).',
     },
 
     { type: 'h2', text: 'O caminho híbrido, quando ele significa alguma coisa' },

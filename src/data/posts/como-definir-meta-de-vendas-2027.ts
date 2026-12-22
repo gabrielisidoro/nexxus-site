@@ -4,9 +4,10 @@ export const post: Post = {
   slug: 'como-definir-meta-de-vendas-2027',
   title: 'Como definir a meta de vendas de 2027 de trás para frente',
   excerpt:
-    'Como definir a meta de vendas de 2027 de trás para frente: desconte o churn, divida pelas taxas do funil e confira se cabe no time, com o PIB desacelerando.',
+    'Meta de vendas de 2027 de trás para frente: desconte o churn, divida pelas taxas do funil, confira o time e reparta pelos 251 dias úteis do ano.',
   date: '2026-12-07',
-  readingMinutes: 11,
+  updated: '2026-12-22',
+  readingMinutes: 13,
   category: 'Planejamento comercial',
   cover: '/blog/cover-meta-vendas-2027.jpg',
   ogImage: '/blog/og-meta-vendas-2027.jpg',
@@ -16,13 +17,13 @@ export const post: Post = {
     'como calcular meta de vendas anual',
     'planejamento comercial 2027',
     'cálculo reverso do funil de vendas',
-    'meta de vendas B2B',
     'churn na meta de vendas',
+    'dias úteis 2027',
   ],
   content: [
     {
       type: 'p',
-      text: 'Para definir a meta de vendas de 2027, comece pelo fim: quanto de receita a empresa precisa ter em dezembro de 2027, quanto da base atual vai sair no caminho e quantos leads, reuniões e contratos cabem no time que você tem. A ordem importa, porque o método mais comum é o inverso: pegar o realizado de 2026, somar uma porcentagem e dividir por doze.',
+      text: 'Para definir a meta de vendas para 2027, comece pelo fim: quanto de receita a empresa precisa ter em dezembro de 2027, quanto da base atual vai sair no caminho e quantos leads, reuniões e contratos cabem no time que você tem. A ordem importa, porque o método mais comum é o inverso: pegar o realizado de 2026, somar uma porcentagem e dividir por doze.',
     },
     {
       type: 'p',
@@ -113,7 +114,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'No benchmark da Meetime citado acima, 1.000 leads de inbound rendem cerca de 230 oportunidades e 1.000 de outbound, cerca de 170. Se a meta de 2027 conta com mais inbound do que o marketing entregou em 2026, essa premissa precisa de orçamento de mídia aprovado junto com a meta.',
+      text: 'No benchmark da Meetime citado acima, 1.000 leads de inbound rendem cerca de 230 oportunidades e 1.000 de outbound, cerca de 170. Se a meta de 2027 conta com mais inbound do que o marketing entregou em 2026, essa premissa precisa de orçamento de mídia aprovado junto com a meta. O que cabe ao marketing e o que cabe ao comercial nesse volume está separado em [terceirização comercial ou agência de marketing](/blog/terceirizacao-comercial-ou-agencia-de-marketing).',
     },
     {
       type: 'p',
@@ -150,6 +151,49 @@ export const post: Post = {
     {
       type: 'p',
       text: 'Uma operação terceirizada que começa do zero também tem curva de entrada, e o prazo realista está no texto sobre [em quanto tempo uma operação nova começa a entregar](/blog/quanto-tempo-terceirizacao-comercial-da-resultado).',
+    },
+
+    { type: 'h2', text: 'Como dividir a meta para 2027 por mês?' },
+    {
+      type: 'p',
+      text: 'Pelos dias úteis de cada mês, e não por doze. Descontados os feriados nacionais que caem em dia de semana, o Carnaval, a Sexta-feira Santa e o Corpus Christi, 2027 tem 251 dias úteis, dois a mais que os 249 de 2026 na mesma conta, e eles vão de 18 em fevereiro a 23 em dezembro.',
+    },
+    {
+      type: 'p',
+      text: 'A contagem é deste texto, feita sobre o calendário de 2027. Os feriados nacionais vêm da [Lei 662/1949, com a redação da Lei 10.607/2002](https://www.planalto.gov.br/ccivil_03/Leis/L0662.htm), da [Lei 6.802/1980](https://www.planalto.gov.br/ccivil_03/leis/l6802.htm), que fixa o 12 de outubro, e da [Lei 14.759/2023](https://www2.camara.leg.br/legin/fed/lei/2023/lei-14759-21-dezembro-2023-795091-publicacaooriginal-170522-pl.html), que tornou o 20 de novembro feriado nacional. Carnaval e Corpus Christi são ponto facultativo, e a Sexta-feira Santa é feriado religioso declarado em lei municipal, como prevê a [Lei 9.093/1995](https://www.planalto.gov.br/ccivil_03/leis/l9093.htm). Aqui os três saem da conta. Se a sua operação trabalha neles, devolva os dias à tabela.',
+    },
+    {
+      type: 'table',
+      headers: ['Mês de 2027', 'Dias úteis', 'O que tira dia útil', 'Agendamentos no exemplo'],
+      rows: [
+        ['Janeiro', '20', 'Confraternização Universal (sexta, 1/1)', '17,5'],
+        ['Fevereiro', '18', 'Carnaval (segunda 8/2 e terça 9/2)', '15,7'],
+        ['Março', '22', 'Sexta-feira Santa (26/3)', '19,2'],
+        ['Abril', '21', 'Tiradentes (quarta, 21/4)', '18,3'],
+        ['Maio', '20', 'Corpus Christi (quinta, 27/5). O 1º de maio cai no sábado', '17,5'],
+        ['Junho', '22', 'Nenhum feriado nacional', '19,2'],
+        ['Julho', '22', 'Nenhum feriado nacional', '19,2'],
+        ['Agosto', '22', 'Nenhum feriado nacional', '19,2'],
+        ['Setembro', '21', 'Independência (terça, 7/9)', '18,3'],
+        ['Outubro', '20', 'Nossa Senhora Aparecida (terça, 12/10)', '17,5'],
+        ['Novembro', '20', 'Finados (terça, 2/11) e Proclamação da República (segunda, 15/11). O 20/11 cai no sábado', '17,5'],
+        ['Dezembro', '23', 'Nenhum. O Natal cai no sábado', '20,1'],
+        ['Ano', '251', '', '219'],
+      ],
+      caption:
+        'Dias úteis de segunda a sexta, contados por este texto sobre o calendário de 2027, sem feriado estadual nem municipal. Agendamentos: os 219 do exemplo divididos pelos 251 dias úteis, ou 0,87 por dia útil, vezes os dias de cada mês.',
+    },
+    {
+      type: 'p',
+      text: 'Na divisão por doze, fevereiro e março pedem os mesmos 18,3 agendamentos. Pelos dias úteis, fevereiro pede 15,7 e março, 19,2. São 3,5 reuniões de diferença que, na meta plana, aparecem como queda de desempenho em fevereiro e folga em março, e nenhuma das duas leituras é verdadeira.',
+    },
+    {
+      type: 'p',
+      text: 'O segundo semestre de 2027 tem uma particularidade: Independência, Nossa Senhora Aparecida e Finados caem numa terça, e a Proclamação da República numa segunda. Se a sua empresa emenda as segundas 6/9, 11/10 e 1/11, setembro, outubro e novembro ficam com 20, 19 e 19 dias úteis, e a meta desses meses cai junto.',
+    },
+    {
+      type: 'p',
+      text: 'Por cima dessa base entram a rampa de quem for contratado, da seção anterior, e o feriado da sua cidade. Dezembro tem 23 dias úteis no papel, incluídas as vésperas de Natal e de Ano-Novo, que em 2027 caem em sextas-feiras: decida agora se elas contam na meta e escreva a premissa.',
     },
 
     { type: 'h2', text: 'Para quem tem ciclo acima de 60 dias, o primeiro trimestre de 2027 já está sendo decidido?' },
@@ -222,7 +266,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'Quando a conta mostra que o time atual não comporta a meta, a pergunta passa a ser quem vai prospectar e quem vai fechar. É aí que entra a [terceirização da operação comercial](/servicos), com SDR, Hunter e Closer focados na operação do cliente. A etapa entre a reunião e o contrato está detalhada em [quem fecha a venda](/blog/quem-fecha-a-venda-prospeccao-terceirizada).',
+      text: 'Quando a conta mostra que o time atual não comporta a meta, a pergunta passa a ser quem vai prospectar e quem vai fechar. É aí que entra a [terceirização da operação comercial](/servicos), com SDR, Hunter e Closer focados na operação do cliente. A etapa entre a reunião e o contrato está detalhada em [quem fecha a venda](/blog/quem-fecha-a-venda-prospeccao-terceirizada), e o que conferir em qualquer fornecedor antes de assinar, a Nexxus incluída, está em [como escolher empresa de terceirização comercial](/blog/como-escolher-empresa-terceirizacao-comercial).',
     },
     {
       type: 'p',
@@ -254,6 +298,16 @@ export const post: Post = {
       pergunta: 'Quanto tempo um vendedor novo leva para entregar a meta cheia?',
       resposta:
         'Em média, de três a quatro meses. O [The Bridge Group](https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group) mediu rampa de 3 meses para SDR em 2025, numa amostra com 78% de empresas da América do Norte, e a [Meetime](https://meetime.com.br/blog/gestao-equipe/ramp-up-em-vendas/) registrou 3,9 meses nas operações brasileiras em artigo de 2022. Quem entra em março tende a entregar a meta cheia só por volta de julho, então a meta mensal desse período precisa subir aos poucos.',
+    },
+    {
+      pergunta: 'Quantos dias úteis tem 2027?',
+      resposta:
+        'São 251 dias úteis de segunda a sexta, descontados os feriados nacionais que caem em dia de semana (1/1, 21/4, 7/9, 12/10, 2/11 e 15/11), o Carnaval em 8 e 9 de fevereiro, a Sexta-feira Santa em 26 de março e o Corpus Christi em 27 de maio. Sem descontar esses três últimos, são 255. A contagem é deste texto, sobre o calendário de 2027 e a [Lei 662/1949](https://www.planalto.gov.br/ccivil_03/Leis/L0662.htm), e não inclui feriado estadual nem municipal.',
+    },
+    {
+      pergunta: 'Como dividir a meta anual de vendas por mês?',
+      resposta:
+        'Divida a meta do ano pelos dias úteis do ano e multiplique pelos dias úteis de cada mês. Em 2027, com 251 dias úteis, uma meta de 219 agendamentos dá 0,87 por dia útil: 15,7 em fevereiro, que tem 18 dias úteis, e 19,2 em março, que tem 22. Depois ajuste pela rampa de quem for contratado e pelo feriado da sua cidade.',
     },
   ],
 }

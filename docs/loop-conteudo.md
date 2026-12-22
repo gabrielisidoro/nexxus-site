@@ -986,7 +986,67 @@ Registradas porque já custaram tempo:
 
 ---
 
-## 7. Estado atual (17/12/2026)
+## 7. Estado atual (22/12/2026)
+
+- **Primeiro ciclo em que a pauta saiu de dado de desempenho, e por isso foi
+  manutencao e nao tema novo.** A etapa "Relatorio de desempenho" do run 80
+  (`workflow_run` de 4082447, 20/12 as 22:58 UTC, janela 20/11 a 17/12) trouxe
+  nove consultas na faixa de 8 a 30. A de maior volume e
+  `como-definir-meta-de-vendas-2027` em **"meta para 2027" (9,0) e "meta 2027"
+  (9,1)**, na semana em que o leitor fecha a meta do ano. O passe 3 manda: virou
+  a pauta. Nota do verificador **94 contra corte de 85**.
+
+- **O que entrou no artigo, e que nenhum dos tres concorrentes abertos tem:**
+  H2 "Como dividir a meta para 2027 por mes?" com tabela de dias uteis mes a mes
+  (251 no ano, contagem propria sobre o calendario de 2027 e as Leis 662/1949,
+  6.802/1980, 14.759/2023 e 9.093/1995, declarada como contagem do texto), a
+  conta do exemplo redistribuida por dia util (fevereiro 15,7 contra marco 19,2),
+  as tres tercas de feriado do segundo semestre com as segundas de emenda, e duas
+  perguntas novas no FAQ. Abertos de verdade: `rdstation.com/blog/vendas/definir-metas-de-vendas`
+  e `agendor.com.br/blog/projecao-de-vendas` e `/planejamento-de-vendas`, zero
+  ocorrencia de "dia util", "feriado" ou "2027" nos tres. `updated` em 22/12,
+  `readingMinutes` 13. Primeiro paragrafo passou a "meta de vendas para 2027".
+  O artigo ficou com cerca de 3.200 palavras, acima do alvo de 2.200 da secao 3:
+  o alvo e de post novo, e cortar secao de uma pagina que ja ranqueia em 9 e
+  risco sem ganho medido.
+
+- **Os numeros do Focus de 04/12 nao foram atualizados.** `www.bcb.gov.br` e
+  `agenciagov.ebc.com.br` dao `connect_rejected`. A frase ja declara a data do
+  relatorio, entao nao e numero sem fonte, mas fica velho a cada semana. Se o
+  Gabriel quiser, liberar `www.bcb.gov.br` no ambiente.
+
+- **Zero clique na primeira pagina:** `terceirizar-ou-estruturar-comercial-interno`
+  em 1,8 para "terceirizar prospeccao ou treinar o time interno?". Title passou a
+  "Terceirizar a prospeccao ou montar time de vendas interno?" (58) e o excerpt
+  abre com a pergunta do leitor. `updated` nao mudou, o corpo nao foi reescrito.
+  Conferir no relatorio de desempenho das proximas duas semanas se a consulta
+  ganhou clique.
+
+- **Indexacao (run 80): 15 de 17 PASS.** Fora: `como-escolher-empresa-terceirizacao-comercial`
+  e `terceirizacao-comercial-ou-agencia-de-marketing`, as duas em "Detectada, mas
+  nao indexada", rastreio "nunca". Receberam link de corpo de paginas indexadas:
+  as duas a partir de `como-definir-meta-de-vendas-2027`, e `como-escolher` tambem
+  de `terceirizar-ou-estruturar-comercial-interno`. Entraram ainda na lista
+  "Antes de contratar" de `/servicos`, que so existe depois da hidratacao (o corpo
+  estatico de `/servicos` nao renderiza essa lista).
+
+- **Passe 4 com screenshot real**: cards dos dois posts mexidos em `/blog`, topo do
+  artigo e as duas tabelas, 1440 e 390. A tabela nova tem 13 linhas e 544px no
+  mobile, rola dentro do wrapper, pagina sem rolagem horizontal nos dois
+  viewports. Armadilha nova de ferramenta: `carrossel/node_modules` nao vem no
+  clone, rodar `npm install --no-save` em `carrossel/` antes do `check-post.mjs`,
+  e o Chromium do container agora e `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+  Card capturado por `elementHandle.screenshot` sai branco se a espera depois do
+  scroll for menor que ~2,5 s (animacao do `Reveal`).
+
+- **Nenhum numero proprio da Nexxus publicado.** Escalar 1 nao acionado.
+
+**Proximo ciclo:** ler o run do `workflow_run` deste push para as duas URLs fora do
+indice; se seguirem em "Detectada" com rastreio "nunca" depois de dois links de
+corpo cada, o problema nao e link. A proxima consulta da faixa 8 a 30 com cara de
+pauta e "operacao comercial" (14,8) em `por-que-terceirizar-operacao-comercial`.
+
+## 7a. Estado anterior (17/12/2026)
 
 - **Terceiro ciclo seguido com artigo, e o primeiro publicado sem capa de foto.**
   Pauta nova: `terceirizacao-comercial-ou-agencia-de-marketing`, item 3 da lista
@@ -1067,7 +1127,7 @@ redirecionamento, entao nao aciona escalar: e o estado mais cru da fila e pede
 solicitacao manual de indexacao, que esta na checklist. Conferir de novo no
 proximo ciclo; se repetir, registrar como oscilacao da API de inspecao.
 
-## 7a. Estado anterior (15/12/2026)
+## 7b. Estado anterior (15/12/2026)
 
 - **Segundo ciclo seguido que entrega artigo, e o primeiro com pauta nova desde
   que o egresso abriu.** O ciclo 22 fez manutencao (reescrita de
@@ -1182,7 +1242,7 @@ Como sempre: nunca medir indexacao por `site:` sozinho, nunca pela sonda de titu
 sozinha, e nunca por cor de etapa do Actions. Ao ler execucao agendada, mapea-la ao
 slot anterior a ela, nunca a data em que disparou.
 
-## 7b. Estado anterior (10/12/2026)
+## 7c. Estado anterior (10/12/2026)
 
 - **Primeiro ciclo em vinte e dois que entrega artigo, e a aritmética que
   reprovava os vinte e um anteriores foi medida, não presumida.** A seção 7
@@ -1324,7 +1384,7 @@ título sozinha, e nunca por cor de etapa do Actions: pelo texto do log e pelo
 relatório de indexação. Ao ler execução agendada, mapeá-la ao slot anterior a
 ela, nunca à data em que disparou.
 
-## 7c. Estado anterior (08/12/2026, com atualização de 09/12/2026)
+## 7d. Estado anterior (08/12/2026, com atualização de 09/12/2026)
 
 > **Atualização de 09/12/2026, e é a que muda o ciclo seguinte: o egresso de
 > rede foi liberado.** Esta entrada foi escrita em 08/12 com os onze hosts em
@@ -1562,7 +1622,7 @@ relatório de indexação, que agora existe. Ao ler execução agendada, mapeá-
 slot anterior a ela, nunca à data em que disparou, e lembrar que ela serve o
 ciclo seguinte, não o próprio.
 
-## 7d. Estado anterior (03/12/2026, com atualização de 07/12/2026)
+## 7e. Estado anterior (03/12/2026, com atualização de 07/12/2026)
 
 **Atualização de 07/12/2026, feita localmente (vale sobre o resto desta seção):**
 
@@ -1778,7 +1838,7 @@ ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
 depois do deploy. Ao ler execucao agendada, mapea-la ao slot anterior a ela,
 nunca a data em que disparou.
 
-## 7e. Estado anterior (01/12/2026)
+## 7f. Estado anterior (01/12/2026)
 
 - **Decimo nono ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
   rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior

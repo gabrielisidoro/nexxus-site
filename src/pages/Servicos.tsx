@@ -37,6 +37,16 @@ const leiturasAntesDeContratar = [
       'Os quatro números que separam responsabilidade do fornecedor da responsabilidade da sua empresa.',
   },
   {
+    to: '/blog/como-escolher-empresa-terceirizacao-comercial',
+    titulo: 'Como escolher empresa de terceirização comercial',
+    resumo: 'As cláusulas de contrato e as perguntas de negociação que separam um fornecedor do outro.',
+  },
+  {
+    to: '/blog/terceirizacao-comercial-ou-agencia-de-marketing',
+    titulo: 'Terceirização comercial ou agência de marketing',
+    resumo: 'Como descobrir onde o seu funil quebra antes de decidir quem contratar.',
+  },
+  {
     to: '/blog/o-que-conta-como-reuniao-qualificada',
     titulo: 'O que conta como reunião qualificada',
     resumo: 'Os seis itens que o critério de aceite precisa ter escrito em contrato.',
