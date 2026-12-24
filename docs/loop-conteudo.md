@@ -1017,6 +1017,11 @@ Registradas porque já custaram tempo:
   para 11,4 sozinha em `quanto-custa-terceirizar-time-de-vendas`. E o termo central
   da empresa, mas a intencao e definicional e o post e de custo: antes de mexer,
   decidir se o alvo certo e esse post ou um post novo de definicao, sem canibalizar.
+- **Leitura depois do push (run 83, `workflow_run` de 25049a3, 24/12):** cache
+  purgado, sitemap reenviado, IndexNow com 17 URLs e **17 de 17 PASS**: as duas
+  URLs que estavam em "Detectada" entraram no indice. A queda de cliques maior que
+  30% se repete na janela seguinte (15 a 21/12 contra 8 a 14/12), impressoes
+  estaveis: segunda leitura seguida, entao nao e ruido de uma semana.
 - Passe 4 com screenshot real (card em `/blog`, topo, as tres tabelas e a lista,
   1440 e 390): pagina sem rolagem horizontal, tabelas de 544px rolando no wrapper
   no mobile, chip unico. Nenhum numero proprio da Nexxus publicado.
