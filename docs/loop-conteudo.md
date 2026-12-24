@@ -986,7 +986,42 @@ Registradas porque já custaram tempo:
 
 ---
 
-## 7. Estado atual (22/12/2026)
+## 7. Estado atual (24/12/2026)
+
+- **Segundo ciclo seguido de manutencao, pauta de dado de desempenho.** Run 82
+  (agendado, slot de terca 22/12, disparado 22/12 as 16:51 UTC, janela ate 19/12)
+  trouxe sete consultas de 8 a 30. "meta para 2027" (9,0) ja foi trabalhada em
+  22/12. A escolhida foi **"operacao comercial" (15,4, era 14,8)** em
+  `por-que-terceirizar-operacao-comercial`, como o ciclo anterior indicou. Nota do
+  verificador **92 contra corte de 85**.
+- **O que entrou:** H2 "O que e operacao comercial e quais partes da para
+  terceirizar?" com resposta nas duas primeiras frases e tabela das cinco camadas
+  (arquitetura, prospeccao, conversao, sistemas e dados, gestao) com o que da para
+  terceirizar e o que nao sai de casa; H2 "Qual parte da operacao comercial
+  terceirizar primeiro?" com quatro sinais de funil; pergunta nova no FAQ.
+  Excerpt reescrito (149), `updated` 24/12, `readingMinutes` 12, title intacto.
+  SERP: so `agendor.com.br/blog/gestao-operacoes-comerciais-b2b` legivel (zero
+  "terceiriz", zero tabela, zero numero); `clint.digital`, `shopify.com` e
+  `fia.com.br` deram `connect_rejected`.
+- **Links:** o post (indexado) passou a apontar para as duas URLs fora do indice,
+  `terceirizacao-comercial-ou-agencia-de-marketing` e
+  `como-escolher-empresa-terceirizacao-comercial`. Cada uma tem agora 3 links de
+  corpo vindos de paginas indexadas. Seguem em "Detectada, mas nao indexada",
+  rastreio "nunca", no run 82 (horas depois dos links de 22/12, cedo para julgar).
+- **Escalar 4 acionado pelo proprio relatorio:** run 82 e run 81 dizem "Cliques:
+  QUEDA MAIOR QUE 30%" em 13 a 19/12 contra 6 a 12/12, impressoes estaveis. O run
+  80 (janela ate 17/12) dizia estavel. O Summary nao imprime numero, entao o loop
+  nao sabe se e 3 para 2 ou 30 para 20. Nao ha causa tecnica: 15 de 17 PASS, sem
+  pagina saindo do indice. Vai para o Gabriel como decisao, sem acao do loop.
+- **Proxima consulta com cara de pauta:** "terceirizacao comercial" subiu de 13,4
+  para 11,4 sozinha em `quanto-custa-terceirizar-time-de-vendas`. E o termo central
+  da empresa, mas a intencao e definicional e o post e de custo: antes de mexer,
+  decidir se o alvo certo e esse post ou um post novo de definicao, sem canibalizar.
+- Passe 4 com screenshot real (card em `/blog`, topo, as tres tabelas e a lista,
+  1440 e 390): pagina sem rolagem horizontal, tabelas de 544px rolando no wrapper
+  no mobile, chip unico. Nenhum numero proprio da Nexxus publicado.
+
+## 7a. Estado anterior (22/12/2026)
 
 - **Primeiro ciclo em que a pauta saiu de dado de desempenho, e por isso foi
   manutencao e nao tema novo.** A etapa "Relatorio de desempenho" do run 80
@@ -1046,7 +1081,7 @@ indice; se seguirem em "Detectada" com rastreio "nunca" depois de dois links de
 corpo cada, o problema nao e link. A proxima consulta da faixa 8 a 30 com cara de
 pauta e "operacao comercial" (14,8) em `por-que-terceirizar-operacao-comercial`.
 
-## 7a. Estado anterior (17/12/2026)
+## 7b. Estado anterior (17/12/2026)
 
 - **Terceiro ciclo seguido com artigo, e o primeiro publicado sem capa de foto.**
   Pauta nova: `terceirizacao-comercial-ou-agencia-de-marketing`, item 3 da lista
@@ -1127,7 +1162,7 @@ redirecionamento, entao nao aciona escalar: e o estado mais cru da fila e pede
 solicitacao manual de indexacao, que esta na checklist. Conferir de novo no
 proximo ciclo; se repetir, registrar como oscilacao da API de inspecao.
 
-## 7b. Estado anterior (15/12/2026)
+## 7c. Estado anterior (15/12/2026)
 
 - **Segundo ciclo seguido que entrega artigo, e o primeiro com pauta nova desde
   que o egresso abriu.** O ciclo 22 fez manutencao (reescrita de
@@ -1242,7 +1277,7 @@ Como sempre: nunca medir indexacao por `site:` sozinho, nunca pela sonda de titu
 sozinha, e nunca por cor de etapa do Actions. Ao ler execucao agendada, mapea-la ao
 slot anterior a ela, nunca a data em que disparou.
 
-## 7c. Estado anterior (10/12/2026)
+## 7d. Estado anterior (10/12/2026)
 
 - **Primeiro ciclo em vinte e dois que entrega artigo, e a aritmética que
   reprovava os vinte e um anteriores foi medida, não presumida.** A seção 7
@@ -1384,7 +1419,7 @@ título sozinha, e nunca por cor de etapa do Actions: pelo texto do log e pelo
 relatório de indexação. Ao ler execução agendada, mapeá-la ao slot anterior a
 ela, nunca à data em que disparou.
 
-## 7d. Estado anterior (08/12/2026, com atualização de 09/12/2026)
+## 7e. Estado anterior (08/12/2026, com atualização de 09/12/2026)
 
 > **Atualização de 09/12/2026, e é a que muda o ciclo seguinte: o egresso de
 > rede foi liberado.** Esta entrada foi escrita em 08/12 com os onze hosts em
@@ -1622,7 +1657,7 @@ relatório de indexação, que agora existe. Ao ler execução agendada, mapeá-
 slot anterior a ela, nunca à data em que disparou, e lembrar que ela serve o
 ciclo seguinte, não o próprio.
 
-## 7e. Estado anterior (03/12/2026, com atualização de 07/12/2026)
+## 7f. Estado anterior (03/12/2026, com atualização de 07/12/2026)
 
 **Atualização de 07/12/2026, feita localmente (vale sobre o resto desta seção):**
 
@@ -1838,7 +1873,7 @@ ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
 depois do deploy. Ao ler execucao agendada, mapea-la ao slot anterior a ela,
 nunca a data em que disparou.
 
-## 7f. Estado anterior (01/12/2026)
+## 7g. Estado anterior (01/12/2026)
 
 - **Decimo nono ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
   rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior

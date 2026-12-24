@@ -4,18 +4,19 @@ export const post: Post = {
   slug: 'por-que-terceirizar-operacao-comercial',
   title: 'Por que terceirizar a operação comercial (e quando não)',
   excerpt:
-    'Terceirizar a operação comercial resolve encargo e rampa, não resolve ticket baixo nem mercado pequeno. Os critérios que desqualificam antes de assinar.',
+    'O que compõe uma operação comercial, quais das cinco camadas dá para terceirizar e quando a conta não fecha: encargo, rampa, ticket mínimo e mercado.',
   date: '2026-05-12',
-  updated: '2026-09-15',
-  readingMinutes: 10,
+  updated: '2026-12-24',
+  readingMinutes: 12,
   category: 'Terceirização',
   cover: '/blog/cover-terceirizacao.jpg',
   ogImage: '/blog/og-terceirizacao.jpg',
   keywords: [
+    'operação comercial',
+    'o que é operação comercial',
     'por que terceirizar a operação comercial',
     'quando não terceirizar o comercial',
     'terceirização comercial vale a pena',
-    'critérios para terceirizar vendas',
     'custo de SDR interno 2026',
     'ticket mínimo para outbound B2B',
   ],
@@ -27,6 +28,79 @@ export const post: Post = {
     {
       type: 'p',
       text: 'A conta do custo interno é pública e qualquer calculadora trabalhista reproduz. A que quase ninguém publica é a inversa: quanto de receita a operação terceirizada precisa gerar para se pagar, e a partir de que ticket médio ela deixa de fechar.',
+    },
+    { type: 'h2', text: 'O que é operação comercial e quais partes dá para terceirizar?' },
+    {
+      type: 'p',
+      text: 'Operação comercial é o conjunto de pessoas, processos e ferramentas que transforma uma lista de empresas em contrato assinado: quem a empresa aborda, quem faz a abordagem, como a reunião vira proposta, onde isso fica registrado e quem cobra o número. A execução de quase tudo isso pode ir para um time de fora; as decisões de preço, de oferta e de quem é o cliente certo continuam com o dono.',
+    },
+    {
+      type: 'p',
+      text: 'A definição que aparece nos guias de CRM cobre só uma parte dessa frase. O [guia de gestão de operações comerciais da Agendor](https://www.agendor.com.br/blog/gestao-operacoes-comerciais-b2b/) trata o termo como os processos, estratégias e ferramentas que dão suporte ao time de vendas, ou seja, a área de apoio. Para quem está decidindo terceirizar, a pergunta útil é outra: das cinco camadas abaixo, quais você compra prontas e quais ficam dentro de casa.',
+    },
+    {
+      type: 'table',
+      headers: ['Camada', 'O que inclui', 'Dá para terceirizar?', 'O que não sai de casa'],
+      rows: [
+        [
+          'Arquitetura',
+          'ICP, oferta, canal e meta',
+          'O desenho, sim, a partir de diagnóstico',
+          'A decisão de preço, de margem e de quem é cliente',
+        ],
+        [
+          'Prospecção',
+          'Lista, cadência, primeiro contato e qualificação (SDR e Hunter)',
+          'Sim, do primeiro contato à reunião marcada',
+          'O critério de aceite da reunião',
+        ],
+        [
+          'Conversão',
+          'Reunião, proposta, negociação e fechamento (Closer)',
+          'Sim, com a regra de quem fecha escrita em contrato',
+          'A aprovação de desconto e de condição fora da tabela',
+        ],
+        [
+          'Sistemas e dados',
+          'CRM, automações, cadência e relatórios (Sales Ops)',
+          'Sim, desde que o CRM esteja em nome da empresa',
+          'A propriedade do CRM, das listas e do histórico',
+        ],
+        [
+          'Gestão',
+          'Metas, rituais semanais, indicadores e correção de rota',
+          'Em parte: a cobrança diária sai, a prestação de contas fica',
+          'A decisão de renovar, trocar ou encerrar o contrato',
+        ],
+      ],
+      caption:
+        'Divisão em camadas e critério de terceirização são leitura da Nexxus a partir do próprio método publicado em /servicos (arquitetura antes das pessoas, squad com Head Comercial e Sales Ops na gestão), não benchmark de mercado.',
+    },
+    {
+      type: 'p',
+      text: 'A tabela explica por que duas empresas que dizem "terceirizamos o comercial" podem estar falando de contratos sem nada em comum. Uma comprou só a prospecção e manteve o fechamento. Outra comprou as cinco camadas e ficou só com as decisões da última coluna. Preço e risco sobem junto com o número de camadas, e quanto mais camadas saem, mais pesa a cláusula de propriedade do dado.',
+    },
+    {
+      type: 'p',
+      text: 'Geração de demanda por conteúdo e mídia paga fica ao lado da operação comercial, não dentro dela: alimenta o funil, mas é medida por outra métrica de entrega. A fronteira entre as duas contratações está em [terceirização comercial ou agência de marketing](/blog/terceirizacao-comercial-ou-agencia-de-marketing).',
+    },
+    { type: 'h2', text: 'Qual parte da operação comercial terceirizar primeiro?' },
+    {
+      type: 'p',
+      text: 'A camada que está travando o funil hoje, e o sintoma no CRM diz qual é. Antes de pedir proposta a qualquer fornecedor, olhe os últimos três meses de registro e compare com os quatro sinais abaixo.',
+    },
+    {
+      type: 'ul',
+      items: [
+        'Pouca reunião e closer com agenda livre: o gargalo é prospecção. É o caso clássico para terceirizar SDR e cadência primeiro, sem mexer no resto.',
+        'Reunião suficiente e pouca proposta: o problema é qualificação ou oferta. Comprar mais prospecção só aumenta o volume que não converte, e o ajuste é na arquitetura.',
+        'Proposta suficiente e pouco fechamento: confira preço, prazo de resposta e quem conduz a negociação antes de assinar qualquer contrato. Terceirizar o topo não resolve um gargalo que está no fundo.',
+        'Nada registrado, ou CRM inexistente: comece por sistemas e dados. Sem histórico não existe linha de base, e o primeiro relatório do fornecedor vira a única fonte sobre o próprio desempenho dele.',
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Quando os quatro sinais aparecem juntos, não existe camada de pé para reforçar. A escolha passa a ser entre montar tudo dentro de casa ou comprar a operação inteira, e quem decide são os dois números de custo e prazo a seguir.',
     },
     { type: 'h2', text: 'Quanto custa manter um SDR interno em 2026?' },
     {
@@ -167,7 +241,7 @@ export const post: Post = {
     { type: 'h2', text: 'O que exigir no contrato antes de assinar' },
     {
       type: 'p',
-      text: 'A cláusula que mais decide resultado não é o preço, é a definição de entrega. Contrato que promete reunião agendada sem dizer o que conta como reunião permite encher a agenda com quem não decide e ainda assim bater meta.',
+      text: 'A cláusula que mais decide resultado não é o preço, é a definição de entrega. Contrato que promete reunião agendada sem dizer o que conta como reunião permite encher a agenda com quem não decide e ainda assim bater meta. As perguntas que filtram o fornecedor antes de chegar à minuta estão em [como escolher empresa de terceirização comercial](/blog/como-escolher-empresa-terceirizacao-comercial).',
     },
     {
       type: 'ul',
@@ -190,6 +264,11 @@ export const post: Post = {
     },
   ],
   faq: [
+    {
+      pergunta: 'O que é operação comercial?',
+      resposta:
+        'É o conjunto de pessoas, processos e ferramentas que leva a empresa da lista de contas ao contrato assinado, em cinco camadas: arquitetura (ICP, oferta e canal), prospecção, conversão, sistemas e dados, e gestão. A execução de todas pode ser terceirizada; as decisões de preço, oferta, cliente ideal e renovação do contrato continuam com o dono.',
+    },
     {
       pergunta: 'Terceirizar a operação comercial sai mais barato que contratar CLT?',
       resposta:
