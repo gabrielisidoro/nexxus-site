@@ -1026,7 +1026,20 @@ Registradas porque já custaram tempo:
   1440 e 390): pagina sem rolagem horizontal, tabelas de 544px rolando no wrapper
   no mobile, chip unico. Nenhum numero proprio da Nexxus publicado.
 
-**Proximo ciclo:** a janela do relatorio deve andar para 28/12. Conferir se
+**Leitura depois do push (run 86, `workflow_run` de 1f0d113, 29/12):** cache
+purgado, sitemap reenviado, IndexNow com 17 URLs, **17 de 17 PASS**. A janela
+andou para 29/11 a 26/12 e **a queda de cliques maior que 30% sumiu**: semana de
+20 a 26/12 contra a anterior com impressoes e cliques estaveis. Escalar 4 fecha
+sem acao. Na faixa de 8 a 30: "terceirizacao comercial" 10,1 (antes da mexida de
+hoje), "operacao comercial" 13,6 (era 15,4, primeiro sinal depois de 24/12),
+"terceirizacao de vendas" 27,3 empatado entre o post de custo e
+`terceirizar-ou-estruturar`, e duas consultas novas em
+`terceirizacao-comercial-ou-agencia-de-marketing`: "terceirizar marketing ou
+contratar equipe" (10,4) e "terceirizacao de marketing" (15,2). A de 10,4 e a
+candidata mais forte da proxima manutencao, junto de "terceirizacao do ciclo de
+receita" (23,1).
+
+**Proximo ciclo:** a janela do relatorio deve andar para alem de 26/12. Conferir se
 "terceirizacao comercial" e "terceirizacao de vendas" se moveram e se o par de
 22/12 ("meta para 2027") ganhou clique; a meta 2027 perde busca depois da
 virada. Proxima consulta da faixa sem mexida: "terceirizacao do ciclo de
