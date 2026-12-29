@@ -170,7 +170,7 @@ export const post: Post = {
       items: [
         'A oferta ainda muda toda semana. Se preço, público e proposta mudam a cada ciclo, nem time interno nem squad externa conseguem fixar discurso, porque não há o que fixar. Estabilize a oferta antes de escolher quem executa.',
         'O gargalo está na entrega, não no topo do funil. Colocar mais volume sobre uma entrega que atrasa acelera o churn e queima reputação mais rápido do que constrói receita.',
-        'O ticket não sustenta prospecção ativa, seja ela interna ou externa. Nesse caso o desenho costuma ser inbound, autoatendimento ou canal, e essa escolha vem das [tendências do mercado comercial B2B](/blog/tendencias-mercado-comercial-b2b), não do orçamento. Os outros cenários em que a conta não fecha estão detalhados no [texto sobre o custo da terceirização](/blog/quanto-custa-terceirizar-time-de-vendas).',
+        'O ticket não sustenta prospecção ativa, seja ela interna ou externa. Nesse caso o desenho costuma ser inbound, autoatendimento ou canal, e essa escolha vem das [tendências do mercado comercial B2B](/blog/tendencias-mercado-comercial-b2b), não do orçamento. Os outros cenários em que a conta não fecha estão detalhados no [texto sobre quanto custa a terceirização de vendas](/blog/quanto-custa-terceirizar-time-de-vendas).',
       ],
     },
 

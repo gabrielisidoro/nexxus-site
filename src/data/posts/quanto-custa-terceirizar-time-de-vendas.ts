@@ -4,10 +4,10 @@ export const post: Post = {
   slug: 'quanto-custa-terceirizar-time-de-vendas',
   title: 'Quanto custa terceirizar o time de vendas em 2026',
   excerpt:
-    'A conta aberta: o custo real de um time comercial CLT em 2026, o peso do regime tributário, os três modelos de cobrança da terceirização e quando não compensa.',
+    'Terceirização comercial com a conta aberta: o custo real de um time CLT em 2026, o peso do regime tributário, os formatos, a cobrança e quando não compensa.',
   date: '2026-07-26',
-  updated: '2026-09-10',
-  readingMinutes: 9,
+  updated: '2026-12-29',
+  readingMinutes: 12,
   category: 'Custos e Investimento',
   cover: '/blog/cover-quanto-custa-terceirizar.jpg',
   ogImage: '/blog/og-quanto-custa-terceirizar.jpg',
@@ -18,6 +18,7 @@ export const post: Post = {
     'custo de montar um time comercial interno',
     'quanto custa um funcionário CLT vendedor',
     'modelos de cobrança terceirização comercial',
+    'o que é terceirização comercial',
   ],
   content: [
     {
@@ -27,6 +28,36 @@ export const post: Post = {
     {
       type: 'p',
       text: 'É uma resposta conveniente para quem vende e inútil para quem compra. Este texto faz o contrário: abre a conta dos dois lados, com as premissas na mesa, e termina dizendo em que situações terceirizar é a escolha errada. Se você está com a planilha aberta decidindo entre contratar mais um vendedor ou mudar de modelo, é para você.',
+    },
+
+    { type: 'h2', text: 'O que é terceirização comercial e o que entra no preço?' },
+    {
+      type: 'p',
+      text: 'Terceirização comercial, também chamada de terceirização de vendas ou outsourcing comercial, é contratar uma empresa de fora para executar parte ou toda a operação de vendas: prospecção, qualificação, fechamento ou a gestão do time. O preço não é o salário de um vendedor emprestado, é o pacote de pessoas, método, ferramentas e gestão que o fornecedor põe para rodar, e por isso duas propostas só se comparam depois de saber qual formato cada uma vende.',
+    },
+    {
+      type: 'p',
+      text: 'Referências do setor, como o [guia de terceirização de vendas do Agendor](https://www.agendor.com.br/blog/terceirizacao-de-vendas/), listam quatro modelos: misto, representantes comerciais, empresa especializada e rede de afiliados. Para decidir quanto pagar, a divisão útil é outra: o que o fornecedor entrega e quem conduz a venda até o contrato assinado.',
+    },
+    {
+      type: 'table',
+      headers: ['Formato', 'O que o fornecedor entrega', 'Quem fecha a venda', 'Como costuma cobrar'],
+      rows: [
+        ['Pré-vendas (SDR) terceirizado', 'Lista, cadência de contato e reunião qualificada na agenda', 'O seu time interno', 'Fee fixo ou valor por reunião realizada'],
+        ['Squad de SDR e closer', 'Prospecção e fechamento, com playbook e CRM', 'O closer do fornecedor', 'Fee fixo, ou fixo mais variável por venda'],
+        ['Operação completa', 'Arquitetura comercial (ICP, oferta, canal e funil), squad, ferramentas e gestão com reunião semanal', 'O fornecedor, com meta acompanhada por você', 'Fixo mais variável por resultado'],
+        ['Representante comercial autônomo', 'Carteira e presença numa região ou segmento, muitas vezes vendendo para outras empresas ao mesmo tempo', 'O representante', 'Comissão sobre a venda'],
+      ],
+      caption:
+        'Formatos mais comuns no mercado brasileiro. A comissão e a atuação para mais de uma empresa no caso do representante estão descritas no guia do Agendor citado acima. Os modelos de cobrança são detalhados na seção seguinte.',
+    },
+    {
+      type: 'p',
+      text: 'A tabela muda a conta de custo antes de qualquer número. No pré-vendas terceirizado você continua pagando o closer interno, então a comparação justa é a proposta mais o salário do closer contra o time inteiro da planilha mais abaixo. Na operação completa, a linha de coordenação comercial, que é a maior da planilha, sai da sua folha. No representante, o custo fixo some e leva junto o controle sobre processo, discurso e dados.',
+    },
+    {
+      type: 'p',
+      text: 'Quem conduz a reunião depois de agendada é a escolha que mais mexe no escopo e no preço, e os critérios para decidir estão em [quem fecha a venda quando a prospecção é terceirizada](/blog/quem-fecha-a-venda-prospeccao-terceirizada). Se a dúvida é por qual parte começar, as cinco camadas de uma operação e o sinal de funil que aponta cada uma estão em [o que é operação comercial e o que dá para terceirizar](/blog/por-que-terceirizar-operacao-comercial).',
     },
 
     { type: 'h2', text: 'A conta que ninguém publica: quanto custa de verdade um vendedor CLT' },
@@ -58,7 +89,7 @@ export const post: Post = {
     { type: 'h2', text: 'Os três modelos de cobrança e o que cada um esconde' },
     {
       type: 'p',
-      text: 'O mercado brasileiro de terceirização comercial trabalha basicamente com três formatos. Cada um tem um incentivo embutido, e entender esse incentivo é mais importante do que comparar o valor de fachada.',
+      text: 'Fora o representante, que vive de comissão, o mercado brasileiro de terceirização comercial cobra de três jeitos. Cada modelo tem um incentivo embutido, e entender esse incentivo é mais importante do que comparar o valor de fachada.',
     },
     {
       type: 'ul',
@@ -194,6 +225,11 @@ export const post: Post = {
     },
   ],
   faq: [
+    {
+      pergunta: 'O que é terceirização comercial?',
+      resposta:
+        'É contratar uma empresa de fora para executar parte ou toda a operação de vendas, da prospecção ao fechamento e à gestão do time. O termo também aparece como terceirização de vendas ou outsourcing comercial. Os formatos mais comuns são pré-vendas (SDR) terceirizado, squad de SDR e closer, operação completa com gestão e representante comercial autônomo, e cada um muda quem fecha a venda e como o fornecedor cobra.',
+    },
     {
       pergunta: 'Quanto custa terceirizar o time de vendas por mês?',
       resposta:
