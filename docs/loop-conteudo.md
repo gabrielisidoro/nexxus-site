@@ -1021,6 +1021,19 @@ Registradas porque já custaram tempo:
 - Passe 4 com screenshot real (card, topo, tres tabelas, secoes novas e FAQ, 1440 e
   390): pagina sem rolagem horizontal, tabelas de 544px rolando no wrapper no mobile.
 
+**Leitura depois do push (run 89, `workflow_run` de 71fd0fb, 31/12):** cache purgado,
+sitemap reenviado, IndexNow com 17 URLs, **17 de 17 PASS**. Janela de 01/12 a 28/12.
+**Escalar 4 reaberto:** "Cliques: QUEDA MAIOR QUE 30%" em 22 a 28/12 contra 15 a
+21/12, impressoes estaveis e nenhuma pagina fora do indice. A semana tem Natal, causa
+provavel e nao provada; a leitura anterior (20 a 26/12) dizia estavel. Reler no
+primeiro relatorio com janela inteira em janeiro antes de mexer em algo por isso.
+Posicoes ANTES da mexida de hoje fazer efeito: "terceirizar marketing ou contratar
+equipe" 10,7, "terceirizacao de marketing" 14,3 (12,5 sem acento) e "marketing
+terceirizado para empresas" 11,7, nova e no mesmo post. "operacao comercial" 12,8 (era
+13,6, e 15,4 antes de 24/12). "terceirizacao comercial" 10,1, sem mudanca. Consulta
+nova fora de post: "terceirizacao de prospeccao" 17,2 caindo na listagem `/blog`, sinal
+de que nenhum post a responde com clareza: avaliar como pauta.
+
 **Proximo ciclo (primeiro de janeiro):** decidir o "em 2026" do title de
 `quanto-custa-terceirizar-time-de-vendas`, que envelhece na virada, e conferir se as
 mexidas de 24, 29 e 31/12 moveram posicao. Consulta da faixa ainda sem mexida:
