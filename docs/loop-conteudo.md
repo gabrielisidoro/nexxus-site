@@ -986,7 +986,48 @@ Registradas porque já custaram tempo:
 
 ---
 
-## 7. Estado atual (29/12/2026)
+## 7. Estado atual (31/12/2026)
+
+- **Quarto ciclo seguido de manutencao.** Relatorio lido: run 88 (agendado, slot de
+  terca 29/12, disparado as 17:19 UTC), janela de 29/11 a 26/12, a mesma do run 86.
+  Indexacao **17 de 17 PASS**, impressoes e cliques estaveis. Nada a recuperar.
+- **Pauta: "terceirizar marketing ou contratar equipe" (10,4) e "terceirizacao de
+  marketing" (15,2)** em `terceirizacao-comercial-ou-agencia-de-marketing`. O post
+  comparava agencia com comercial terceirizado e nao respondia agencia contra equipe
+  propria. Entraram tres H2: "Terceirizar marketing ou contratar equipe propria?"
+  (tabela de quatro modelos), "Quanto custa terceirizar o marketing, comparado com
+  contratar?" e "Terceirizacao de marketing: o que precisa ficar dentro de casa?",
+  mais duas perguntas no FAQ e o dado de SLA na secao "contratar as duas". Excerpt
+  novo (154), `updated` 31/12, `readingMinutes` 13, title e capa intactos. Cerca de
+  3.100 palavras, acima do alvo de 2.200, que e de post novo. Nota **92**.
+- **Fonte nova e legivel: Panoramas RD Station 2026** (dados de 2025), em
+  `www.rdstation.com/pesquisas/panoramas-rd-station/edicao-2026/`. Capitulos lidos:
+  `marketing/maturidade-operacional` (47% sem ajuda externa, 28% agencia, 18%
+  freelancer, 7% os dois), `agencias-consultorias/clientes` (ticket medio),
+  `agencias-consultorias/cenario` (58% com desligamento) e `conexao-marketing-vendas`
+  (62% sem SLA; 39% contra 20% de meta batida). O capitulo `vendas/` nao foi lido e
+  pode servir a outros posts. A queda de "fee mensal fixo" de 74% para 32% **nao foi
+  usada**: a base da pergunta parece ter mudado entre as edicoes.
+- **SERP:** lidos dois concorrentes, nao tres. `agendor.com.br/blog/marketing-de-conteudo-contratar-agencia-ou-montar-uma-equipe-interna`
+  e `rdstation.com/blog/marketing/montar-equipe-marketing-empresa` (2020): zero tabela
+  e zero valor em reais nos dois. `neilpatel.com`, `labra.com.br`, `edialog.com.br`,
+  `www.v4company.com` e `marketplace.rdstation.com` deram `connect_rejected`.
+- **Links:** o bloco novo aponta para `quanto-custa-terceirizar-time-de-vendas`, e
+  `terceirizar-ou-estruturar-comercial-interno` passou a apontar para o post com a
+  ancora "terceirizar o marketing ou contratar equipe" (`updated` dele nao mudou).
+- **Posicionamento:** o artigo nao diz se a Nexxus faz ou nao marketing. Nenhum
+  numero proprio da Nexxus publicado; o salario de R$ 4.000 esta rotulado como
+  ilustrativo.
+- Passe 4 com screenshot real (card, topo, tres tabelas, secoes novas e FAQ, 1440 e
+  390): pagina sem rolagem horizontal, tabelas de 544px rolando no wrapper no mobile.
+
+**Proximo ciclo (primeiro de janeiro):** decidir o "em 2026" do title de
+`quanto-custa-terceirizar-time-de-vendas`, que envelhece na virada, e conferir se as
+mexidas de 24, 29 e 31/12 moveram posicao. Consulta da faixa ainda sem mexida:
+"terceirizacao do ciclo de receita" (23,1) em
+`quanto-tempo-terceirizacao-comercial-da-resultado`.
+
+## 7a. Estado anterior (29/12/2026)
 
 - **Terceiro ciclo seguido de manutencao.** O relatorio mais novo e o run 85
   (agendado, slot de quinta 24/12, disparado 24/12 as 16:32 UTC), com a mesma
@@ -1045,7 +1086,7 @@ receita" (23,1).
 virada. Proxima consulta da faixa sem mexida: "terceirizacao do ciclo de
 receita" (23,9) em `quanto-tempo-terceirizacao-comercial-da-resultado`.
 
-## 7a. Estado anterior (24/12/2026)
+## 7b. Estado anterior (24/12/2026)
 
 - **Segundo ciclo seguido de manutencao, pauta de dado de desempenho.** Run 82
   (agendado, slot de terca 22/12, disparado 22/12 as 16:51 UTC, janela ate 19/12)
@@ -1085,7 +1126,7 @@ receita" (23,9) em `quanto-tempo-terceirizacao-comercial-da-resultado`.
   1440 e 390): pagina sem rolagem horizontal, tabelas de 544px rolando no wrapper
   no mobile, chip unico. Nenhum numero proprio da Nexxus publicado.
 
-## 7b. Estado anterior (22/12/2026)
+## 7c. Estado anterior (22/12/2026)
 
 - **Primeiro ciclo em que a pauta saiu de dado de desempenho, e por isso foi
   manutencao e nao tema novo.** A etapa "Relatorio de desempenho" do run 80
@@ -1145,7 +1186,7 @@ indice; se seguirem em "Detectada" com rastreio "nunca" depois de dois links de
 corpo cada, o problema nao e link. A proxima consulta da faixa 8 a 30 com cara de
 pauta e "operacao comercial" (14,8) em `por-que-terceirizar-operacao-comercial`.
 
-## 7c. Estado anterior (17/12/2026)
+## 7d. Estado anterior (17/12/2026)
 
 - **Terceiro ciclo seguido com artigo, e o primeiro publicado sem capa de foto.**
   Pauta nova: `terceirizacao-comercial-ou-agencia-de-marketing`, item 3 da lista
@@ -1226,7 +1267,7 @@ redirecionamento, entao nao aciona escalar: e o estado mais cru da fila e pede
 solicitacao manual de indexacao, que esta na checklist. Conferir de novo no
 proximo ciclo; se repetir, registrar como oscilacao da API de inspecao.
 
-## 7d. Estado anterior (15/12/2026)
+## 7e. Estado anterior (15/12/2026)
 
 - **Segundo ciclo seguido que entrega artigo, e o primeiro com pauta nova desde
   que o egresso abriu.** O ciclo 22 fez manutencao (reescrita de
@@ -1341,7 +1382,7 @@ Como sempre: nunca medir indexacao por `site:` sozinho, nunca pela sonda de titu
 sozinha, e nunca por cor de etapa do Actions. Ao ler execucao agendada, mapea-la ao
 slot anterior a ela, nunca a data em que disparou.
 
-## 7e. Estado anterior (10/12/2026)
+## 7f. Estado anterior (10/12/2026)
 
 - **Primeiro ciclo em vinte e dois que entrega artigo, e a aritmética que
   reprovava os vinte e um anteriores foi medida, não presumida.** A seção 7
@@ -1483,7 +1524,7 @@ título sozinha, e nunca por cor de etapa do Actions: pelo texto do log e pelo
 relatório de indexação. Ao ler execução agendada, mapeá-la ao slot anterior a
 ela, nunca à data em que disparou.
 
-## 7f. Estado anterior (08/12/2026, com atualização de 09/12/2026)
+## 7g. Estado anterior (08/12/2026, com atualização de 09/12/2026)
 
 > **Atualização de 09/12/2026, e é a que muda o ciclo seguinte: o egresso de
 > rede foi liberado.** Esta entrada foi escrita em 08/12 com os onze hosts em
@@ -1721,7 +1762,7 @@ relatório de indexação, que agora existe. Ao ler execução agendada, mapeá-
 slot anterior a ela, nunca à data em que disparou, e lembrar que ela serve o
 ciclo seguinte, não o próprio.
 
-## 7g. Estado anterior (03/12/2026, com atualização de 07/12/2026)
+## 7h. Estado anterior (03/12/2026, com atualização de 07/12/2026)
 
 **Atualização de 07/12/2026, feita localmente (vale sobre o resto desta seção):**
 
@@ -1937,7 +1978,7 @@ ciclo for dar push: a leitura do dia vem do run que o `workflow_run` dispara
 depois do deploy. Ao ler execucao agendada, mapea-la ao slot anterior a ela,
 nunca a data em que disparou.
 
-## 7h. Estado anterior (01/12/2026)
+## 7i. Estado anterior (01/12/2026)
 
 - **Decimo nono ciclo seguido sem artigo novo, e o gargalo nao mudou: egresso de
   rede.** Conferido antes de qualquer outra coisa, como a secao 7 anterior

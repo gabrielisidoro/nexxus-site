@@ -4,9 +4,10 @@ export const post: Post = {
   slug: 'terceirizacao-comercial-ou-agencia-de-marketing',
   title: 'Terceirização comercial ou agência de marketing?',
   excerpt:
-    'Terceirização comercial ou agência de marketing: onde termina a responsabilidade de cada uma, como achar onde seu funil quebra e quando contratar as duas.',
+    'Terceirização comercial ou agência de marketing? Onde cada uma termina, quando terceirizar marketing ou contratar equipe e como achar onde o funil quebra.',
   date: '2026-12-17',
-  readingMinutes: 9,
+  updated: '2026-12-31',
+  readingMinutes: 13,
   category: 'Estratégia',
   cover: '/blog/cover-terceirizacao-ou-agencia.jpg',
   ogImage: '/blog/og-terceirizacao-ou-agencia.jpg',
@@ -16,7 +17,8 @@ export const post: Post = {
     'agência de marketing gera leads mas não vende',
     'quem atende os leads da agência de marketing',
     'SDR terceirizado ou agência de marketing',
-    'SLA entre marketing e vendas terceirizados',
+    'terceirizar marketing ou contratar equipe',
+    'terceirização de marketing',
   ],
   content: [
     {
@@ -157,6 +159,84 @@ export const post: Post = {
       text: 'A quinta linha merece atenção em B2B. Quando o seu mercado inteiro cabe numa lista de algumas centenas de empresas, esperar que o decisor encontre o anúncio é a forma mais lenta de chegar até ele. Nesse caso a prospecção ativa vem primeiro e o marketing entra depois, com material que o vendedor usa na conversa. Mas é prospecção conta a conta, não máquina de volume: uma squad em cadência queima uma base desse tamanho em poucos meses, como mostra a parte sobre mercado endereçável em [por que terceirizar a operação comercial, e quando não](/blog/por-que-terceirizar-operacao-comercial).',
     },
 
+    { type: 'h2', text: 'Terceirizar marketing ou contratar equipe própria?' },
+    {
+      type: 'p',
+      text: 'Terceirize o marketing quando você precisa de várias especialidades e nenhuma delas enche a semana de uma pessoa. Contrate equipe quando uma função já ocupa alguém em tempo integral, ou quando o produto é tão técnico que você reescreveria tudo o que viesse de fora. E se ninguém na empresa decide prioridade e cobra resultado, essa pessoa vem antes de qualquer fornecedor.',
+    },
+    {
+      type: 'p',
+      text: 'O mercado está dividido quase ao meio. No [Panorama de Marketing 2026 da RD Station](https://www.rdstation.com/pesquisas/panoramas-rd-station/edicao-2026/marketing/maturidade-operacional/), com 1.351 respondentes e dados de 2025, 47% das empresas fazem todo o marketing dentro de casa, 28% contam com agência, 18% com freelancer e 7% com agência e freelancer. Na indústria e nas empresas de grande porte, a fatia que usa agência sobe para 40%.',
+    },
+    {
+      type: 'table',
+      caption: 'Equipe própria, agência, freelancer ou modelo misto: quando cada um serve',
+      headers: ['Modelo', 'Serve quando', 'O que costuma faltar', 'O que cobrar todo mês'],
+      rows: [
+        [
+          'Equipe própria',
+          'Uma função já ocupa uma pessoa inteira, ou o produto exige conhecimento técnico',
+          'Especialidade: quem escreve bem raramente também compra mídia e cuida do site',
+          'Leads dentro do perfil, por canal',
+        ],
+        [
+          'Agência',
+          'Você precisa de mídia, design, conteúdo e site, sem volume para contratar cada um',
+          'Contexto do seu cliente, porque a equipe se divide entre várias contas',
+          'Custo por lead dentro do perfil e motivo de cada lead recusado',
+        ],
+        [
+          'Freelancer',
+          'A entrega tem começo e fim, como um site novo ou uma série de vídeos',
+          'Continuidade: ninguém responde pelo conjunto',
+          'Prazo e entrega combinados',
+        ],
+        [
+          'Misto: uma pessoa interna mais agência',
+          'Já existe verba e falta alguém para decidir prioridade',
+          'Fronteira escrita entre o que é de um e o que é do outro',
+          'Um relatório só, montado pela pessoa interna',
+        ],
+      ],
+    },
+
+    { type: 'h2', text: 'Quanto custa terceirizar o marketing, comparado com contratar?' },
+    {
+      type: 'p',
+      text: 'Em pouco mais da metade das agências, até R$ 5 mil por mês, menos do que custa o analista do exemplo abaixo. O [Panorama de Agências 2026, também da RD Station](https://www.rdstation.com/pesquisas/panoramas-rd-station/edicao-2026/agencias-consultorias/clientes/), perguntou a 349 agências e consultorias o ticket médio por cliente: até R$ 2 mil em 34% delas, de R$ 2 mil a R$ 5 mil em 22%, de R$ 5 mil a R$ 10 mil em 17%, de R$ 10 mil a R$ 15 mil em 9% e acima de R$ 15 mil por mês em 18%. Somando as duas primeiras faixas, 56% ficam em até R$ 5 mil. A pesquisa não diz se a verba de mídia está dentro, então confirme isso em cada proposta.',
+    },
+    {
+      type: 'p',
+      text: 'Do outro lado, um analista com salário bruto de R$ 4.000, valor ilustrativo, custa R$ 5.400 por mês no Simples Nacional e R$ 7.000 no Lucro Presumido, com os multiplicadores de 1,35 e 1,75 explicados na [conta do custo real de um funcionário CLT](/blog/quanto-custa-terceirizar-time-de-vendas). Uma pessoa só já passa do ticket médio de mais da metade das agências, sem contar ferramentas e quem cobre as férias.',
+    },
+    {
+      type: 'p',
+      text: 'Só que as duas compras são diferentes. O contrato de R$ 2 mil não traz ninguém dedicado, e o analista não traz designer nem gestor de tráfego. Quando as próprias agências listam por que perdem clientes, valor não percebido (16%) e expectativa desalinhada (12%) aparecem na frente de preço (10%), na mesma pesquisa. O que evita os dois primeiros é escopo escrito, não desconto.',
+    },
+
+    { type: 'h2', text: 'Terceirização de marketing: o que precisa ficar dentro de casa?' },
+    {
+      type: 'p',
+      text: 'Quatro coisas: a definição do cliente ideal, as contas e os dados, a leitura dos números e o primeiro contato com o lead. Campanha, design, conteúdo e site podem ir para fora, desde que esses quatro pontos tenham dono na sua empresa.',
+    },
+    {
+      type: 'ul',
+      items: [
+        'Cliente ideal e oferta. A agência testa mensagem e público, mas segmento, porte e cargo que interessam são decisão de quem conhece a margem de cada venda.',
+        'Contas no nome da sua empresa. Anúncios, domínio, analytics e CRM ficam com você, e a agência entra como usuária. Se a conta é dela, o histórico das campanhas sai junto no fim do contrato.',
+        'Leitura dos números. No Panorama de Marketing 2026, 38% das empresas não têm ninguém que cuide da análise de dados, e só 11% se apoiam na agência para isso. Contratar fornecedor não preenche essa cadeira sozinho.',
+        'Primeiro contato com o lead. Agência e analista de marketing raramente têm essa etapa no escopo. Ela precisa de um vendedor ou SDR, seu ou terceirizado, com prazo medido.',
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Peça também o nome de quem vai cuidar da sua conta e o prazo de reposição. No [retrato das agências brasileiras em 2025](https://www.rdstation.com/pesquisas/panoramas-rd-station/edicao-2026/agencias-consultorias/cenario/), 58% desligaram pelo menos uma pessoa no ano. A pessoa que conhece o seu negócio pode sair no meio do contrato, e isso vale para a agência tanto quanto para a sua folha.',
+    },
+    {
+      type: 'p',
+      text: 'Repare que agência ou equipe própria resolve a mesma metade do funil, a que termina no lead. Se a conta do lead parado deu alta, trocar uma pela outra não muda a venda. Nesse caso o marketing fica como está e a contratação do trimestre é quem liga.',
+    },
+
     { type: 'h2', text: 'Quando faz sentido contratar as duas ao mesmo tempo?' },
     {
       type: 'p',
@@ -164,7 +244,11 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'Esse desenho é o padrão do mercado: no mesmo benchmark da Meetime de 2022, 70% das empresas que abordam leads inbound trabalham com SDR. O que costuma faltar é a regra escrita da passagem, e ela cabe em três cláusulas.',
+      text: 'Esse desenho é o padrão do mercado: no mesmo benchmark da Meetime de 2022, 70% das empresas que abordam leads inbound trabalham com SDR. O que costuma faltar é a regra escrita da passagem.',
+    },
+    {
+      type: 'p',
+      text: 'O [levantamento da RD Station sobre integração entre marketing e vendas](https://www.rdstation.com/pesquisas/panoramas-rd-station/edicao-2026/conexao-marketing-vendas/), com 3.444 respondentes, mede essa falta: 62% das empresas não têm acordo definido entre os dois times. Entre as que têm, 39% atingem a meta de vendas, contra 20% das que não têm. É associação, não prova de causa, mas o acordo custa uma reunião e cabe em três cláusulas.',
     },
     {
       type: 'ul',
@@ -202,6 +286,16 @@ export const post: Post = {
       pergunta: 'Terceirização comercial ou agência de marketing: qual contratar primeiro?',
       resposta:
         'A que resolve o ponto onde o seu funil quebra hoje. Se mais da metade dos leads do mês não recebe contato no mesmo dia útil, o gargalo é comercial e mais mídia só aumenta a fila. Se quase todos os leads são atendidos rápido e mesmo assim a agenda não enche, o gargalo é demanda e a agência vem primeiro.',
+    },
+    {
+      pergunta: 'É melhor terceirizar o marketing ou contratar uma equipe interna?',
+      resposta:
+        'Terceirize se você precisa de mídia, design, conteúdo e site ao mesmo tempo e nenhum deles ocupa uma pessoa inteira. Contrate se uma função já enche a semana de alguém ou se o produto é técnico demais para quem está de fora. O modelo misto, com uma pessoa interna decidindo e a agência executando, atende quem já tem verba e não tem quem cobre resultado.',
+    },
+    {
+      pergunta: 'Quanto custa terceirizar o marketing de uma empresa?',
+      resposta:
+        'No Panorama de Agências 2026 da RD Station, 34% das agências têm ticket médio de até R$ 2 mil por cliente, 22% ficam entre R$ 2 mil e R$ 5 mil, e 18% passam de R$ 15 mil por mês. A pesquisa não informa se a verba de anúncios está incluída, então peça a proposta com o serviço e a mídia em linhas separadas.',
     },
     {
       pergunta: 'Agência de marketing pode fazer prospecção ativa?',
